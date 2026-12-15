@@ -105,6 +105,17 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
 .copy-note{min-height:20px;color:#a9e7b5;font-size:11px;margin-top:10px}
 @media(max-width:760px){.hero-crest{width:94px;height:94px;margin-bottom:25px}.crest-core{width:56px;height:56px;font-size:32px;border-radius:17px}.support-panel{grid-template-columns:1fr;padding:23px;gap:18px}.support-card{padding:21px}.support-number{font-size:clamp(16px,4.7vw,21px)}}
 
+
+/* Premium top signature ornament */
+.hero{background:radial-gradient(ellipse at 50% 35%,#d9bd790a 0%,transparent 34%),radial-gradient(ellipse at 50% 16%,#8bcfff0b 0%,transparent 42%)}
+.hero:after{filter:drop-shadow(0 0 12px #e8c87918)}
+.hero-crest{margin-top:5px;margin-bottom:31px;box-shadow:0 0 0 1px #e8c87910,0 0 0 10px #e8c87906,0 0 0 22px #8bcfff04,0 0 48px #8bcfff1c,inset 0 0 32px #e8c87918}
+.hero-crest .crest-core{position:relative}
+.hero-crest .crest-core:after{content:"";position:absolute;inset:-7px;border:1px solid #8bcfff40;border-radius:25px;transform:rotate(45deg);pointer-events:none}
+.hero-crest .crest-spark{animation:sparkPulse 2.8s ease-in-out infinite}
+@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.45)}}
+@media(max-width:760px){.hero-crest{margin-top:0;margin-bottom:27px}}
+
 </style></head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon">P</span><span>POMP NET MOHAMMAD<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
@@ -130,7 +141,7 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
 <a class="project reveal" href="https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad" target="_blank" rel="noopener"><div class="project-top"><span>04 / WEB DESIGN</span><span>↗</span></div><small style="color:var(--gold)">رابط کاربری</small><h3>وب‌سایت رسمی POMP NET</h3><p>صفحه معرفی رسمی برند با طراحی واکنش‌گرا و پشتیبانی از زبان فارسی.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div><div class="project-link">مشاهده در گیت‌هاب ←</div></a>
 </div><div class="toolkit reveal"><div class="kicker">TECHNOLOGIES</div><div class="toolchips"><span>Cloudflare Workers</span><span>Cloudflare Pages</span><span>Python</span><span>Telegram Bot API</span><span>Docker</span><span>VLESS &amp; Reality</span><span>SQLite</span><span>JavaScript</span><span>Git</span><span>Linux</span></div></div></div></section>
 
-<section class="section support-section" id="support"><div class="wrap"><div class="section-head reveal"><span class="kicker">SUPPORT THE PROJECT</span><h2>حمایت از توسعه پروژه‌ها</h2><p>اگر ابزارها و پروژه‌های POMP NET برایت مفید بوده‌اند، حمایت تو به ادامه توسعه، نگهداری و ارائه قابلیت‌های تازه کمک می‌کند.</p></div><div class="support-panel reveal"><div class="support-copy"><span class="support-badge">✦ همراهی شما، انگیزه ادامه مسیر</span><h3>با حمایتت، قدم بعدی را می‌سازیم.</h3><p>حمایت مالی کاملاً اختیاری است و برای پیشرفت پروژه‌ها، زیرساخت‌ها و بهبود خدمات مجموعه استفاده می‌شود. از اعتماد و همراهی‌ات ممنونیم.</p><div class="tags"><span>PROJECT SUPPORT</span><span>THANK YOU</span><span>POMP NET</span></div></div><div class="support-card"><div class="support-card-top"><span>POMP NET · SUPPORT</span><span>✦</span></div><div class="support-chip"></div><div class="support-label">شماره کارت جهت حمایت</div><div class="support-number" id="supportNumber">6280 2313 1160 5819</div><div class="support-owner"><div><span class="support-label">به نام</span><strong>آقای محمدی</strong></div><button class="copy-card" type="button" id="copyCard">کپی شماره کارت</button></div><div class="copy-note" id="copyNote" aria-live="polite"></div></div></div></div></section>
+<section class="section support-section" id="support"><div class="wrap"><div class="section-head reveal"><span class="kicker">SUPPORT THE PROJECT</span><h2>حمایت از توسعه پروژه‌ها</h2><p>اگر ابزارها و پروژه‌های POMP NET برایت مفید بوده‌اند، حمایت تو به ادامه توسعه، نگهداری و ارائه قابلیت‌های تازه کمک می‌کند.</p></div><div class="support-panel reveal"><div class="support-copy"><span class="support-badge">✦ همراهی شما، انگیزه ادامه مسیر</span><h3>با حمایتت، قدم بعدی را می‌سازیم.</h3><p>حمایت مالی کاملاً اختیاری است و برای پیشرفت پروژه‌ها، زیرساخت‌ها و بهبود خدمات مجموعه استفاده می‌شود. از اعتماد و همراهی‌ات ممنونیم.</p><div class="tags"><span>PROJECT SUPPORT</span><span>THANK YOU</span><span>POMP NET</span></div></div><div class="support-card"><div class="support-card-top"><span>POMP NET · SUPPORT</span><span>✦</span></div><div class="support-chip"></div><div class="support-label">حمایت از پروژه‌های رسمی</div><div class="support-number" style="font-family:Vazirmatn;font-size:19px;letter-spacing:0;white-space:normal;line-height:1.9">برای دریافت اطلاعات پرداخت، پیام بدهید</div><div class="support-owner"><div><span class="support-label">مسئول پروژه</span><strong>آقای محمدی</strong></div><a class="copy-card" href="https://t.me/NovaTunneli" target="_blank" rel="noopener">درخواست اطلاعات پرداخت ↗</a></div><div class="copy-note">اطلاعات پرداخت از طریق ارتباط مستقیم ارائه می‌شود.</div></div></div></div></section>
 
 <section class="section" id="contact"><div class="wrap"><div class="section-head reveal"><span class="kicker">OFFICIAL COMMUNITY</span><h2>کانال‌ها، گروه‌ها و راه‌های ارتباط</h2><p>برای دریافت اطلاعیه‌ها، عضویت در جمع کاربران، آموزش‌ها و پشتیبانی، از مسیرهای رسمی POMP NET MOHAMMAD استفاده کن.</p></div><div class="channel-list">
 <a class="channel-card reveal" href="https://t.me/pompnet" target="_blank" rel="noopener"><span class="channel-icon">➤</span><h3>کانال رسمی تلگرام</h3><p>اخبار، اطلاعیه‌ها، معرفی سرویس‌ها و آخرین به‌روزرسانی‌های POMP NET.</p><span class="channel-handle">@pompnet</span><b>ورود به کانال ←</b></a>
@@ -146,11 +157,6 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
 <nav class="bottom-nav"><a class="active" href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a><a class="lang" href="#home" aria-label="English">EN</a></nav>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('copyCard').addEventListener('click',async()=>{
- const number='6280231311605819',note=document.getElementById('copyNote'),button=document.getElementById('copyCard');
- try{await navigator.clipboard.writeText(number);note.textContent='شماره کارت کپی شد ✓';button.textContent='کپی شد ✓';}
- catch(e){note.textContent='کپی خودکار در این مرورگر در دسترس نیست؛ شماره را دستی کپی کن.';}
-});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const sections=[...document.querySelectorAll('main section[id]')],nav=[...document.querySelectorAll('.bottom-nav a:not(.lang)')];
