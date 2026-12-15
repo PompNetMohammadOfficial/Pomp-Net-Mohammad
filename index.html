@@ -78,12 +78,39 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
  .wave-divider{height:85px}
 }
 
+
+/* Signature crest + project support */
+.hero-crest{width:118px;height:118px;margin:0 auto 28px;position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 28%,#273344 0%,#111722 42%,#080a10 72%);border:1px solid #d9bd795e;box-shadow:0 0 0 8px #d9bd7908,0 0 42px #8bcfff17,inset 0 0 28px #e8c87912;isolation:isolate}
+.hero-crest:before,.hero-crest:after{content:"";position:absolute;inset:-13px;border:1px solid #8bcfff35;border-radius:50%;transform:rotate(-25deg) scaleY(.42);animation:crestOrbit 12s linear infinite}
+.hero-crest:after{inset:-21px;border-color:#e8c8794a;transform:rotate(28deg) scaleY(.36);animation-direction:reverse}
+.crest-core{width:68px;height:68px;border-radius:21px;display:grid;place-items:center;border:1px solid #e8c8799c;background:linear-gradient(145deg,#171b24,#080a10);color:#e8c879;font:900 39px 'DM Mono';text-shadow:0 0 22px #e8c87960;box-shadow:inset 0 0 20px #e8c87912,0 0 24px #e8c87914}
+.crest-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#8bcfff;box-shadow:0 0 14px #8bcfff;top:10px;right:13px}
+@keyframes crestOrbit{to{transform:rotate(335deg) scaleY(.42)}}
+.support-section{position:relative;overflow:hidden}
+.support-panel{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;padding:clamp(24px,5vw,48px);border:1px solid #8d77454d;border-radius:26px;background:radial-gradient(ellipse at 10% 10%,#d6b66e12,transparent 45%),linear-gradient(135deg,#12151d,#090b11 72%);box-shadow:inset 0 1px #ffffff08,0 25px 70px #0005}
+.support-copy h3{font-size:clamp(23px,3vw,34px);line-height:1.8;margin:13px 0}
+.support-copy p{color:#aeb3c0;line-height:2.25;font-size:14px;max-width:570px}
+.support-badge{display:inline-flex;align-items:center;gap:8px;color:#e8d39e;border:1px solid #8e774a66;background:#e8c8790b;border-radius:30px;padding:8px 13px;font-size:11px}
+.support-card{border:1px solid #b89a5c70;border-radius:20px;padding:24px;background:linear-gradient(145deg,#1a1b20,#0c0e14);box-shadow:0 15px 40px #0006,inset 0 1px #fff1;position:relative;overflow:hidden}
+.support-card:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #e8c8791c;border-radius:50%;left:-95px;top:-130px;box-shadow:0 0 0 15px #e8c87908,0 0 0 31px #8bcfff06}
+.support-card-top{display:flex;align-items:center;justify-content:space-between;color:#c5b17d;font:10px 'DM Mono';letter-spacing:.13em;direction:ltr}
+.support-chip{width:34px;height:25px;border:1px solid #e8c8798c;border-radius:6px;margin:25px 0 18px;background:linear-gradient(135deg,#e8c87930,#8bcfff12);position:relative}
+.support-chip:after{content:"";position:absolute;inset:0 11px;border-left:1px solid #e8c87970;border-right:1px solid #e8c87970}
+.support-label{color:#8e95a3;font-size:11px}
+.support-number{direction:ltr;text-align:left;font:600 clamp(17px,2.4vw,23px) 'DM Mono';letter-spacing:.06em;color:#f0dfb5;margin:10px 0 22px;white-space:nowrap}
+.support-owner{display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1px solid #ffffff14;padding-top:16px}
+.support-owner strong{display:block;color:#f0e5c8;font-size:14px;margin-top:5px}
+.copy-card{border:1px solid #8e774a80;background:#e8c879;color:#16130c;border-radius:10px;padding:11px 15px;font:700 12px Vazirmatn;cursor:pointer;white-space:nowrap}
+.copy-card:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.copy-note{min-height:20px;color:#a9e7b5;font-size:11px;margin-top:10px}
+@media(max-width:760px){.hero-crest{width:94px;height:94px;margin-bottom:25px}.crest-core{width:56px;height:56px;font-size:32px;border-radius:17px}.support-panel{grid-template-columns:1fr;padding:23px;gap:18px}.support-card{padding:21px}.support-number{font-size:clamp(16px,4.7vw,21px)}}
+
 </style></head>
 <body><div class="noise"></div>
-<header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon">P</span><span>POMP NET MOHAMMAD<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
+<header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon">P</span><span>POMP NET MOHAMMAD<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
 <main>
 <section class="hero wrap" id="home"><div class="arc top"></div><div class="arc bottom"></div><div>
-<div class="pill"><i class="dot"></i> شبکه · اتوماسیون · وب</div>
+<div class="hero-crest" aria-label="نشان POMP NET"><span class="crest-core">P</span><i class="crest-spark"></i></div><div class="pill"><i class="dot"></i> شبکه · اتوماسیون · وب</div>
 <h1><span class="h-gold">POMP</span> <span class="h-blue">NET</span></h1>
 <h2>زیرساخت شبکه، ربات‌های تلگرام و<br>وب‌سایت‌های سبک</h2>
 <p>در POMP NET MOHAMMAD ابزارهای متنوع می‌سازیم تا ارتباط‌ها را ساده‌تر کنیم، سرویس‌ها را مدیریت کنیم و ایده‌ها را به تجربه‌های دیجیتال کاربردی تبدیل کنیم.</p>
@@ -102,6 +129,9 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
 <a class="project reveal" href="https://github.com/PompNetMohammadOfficial/-panel-Mr-mohammad-pomp-net-vip-vpn-" target="_blank" rel="noopener"><div class="project-top"><span>03 / NETWORK</span><span>↗</span></div><small style="color:var(--gold)">مهندسی شبکه</small><h3>پنل مدیریت POMP NET</h3><p>مخزن پنل شبکه؛ برای جزئیات نسخه و شیوه استقرار، مستندات همان مخزن را ببین.</p><div class="tags"><span>NETWORK</span><span>DOCKER</span><span>LINUX</span></div><div class="project-link">مشاهده در گیت‌هاب ←</div></a>
 <a class="project reveal" href="https://github.com/PompNetMohammadOfficial/Pomp-Net-Mohammad" target="_blank" rel="noopener"><div class="project-top"><span>04 / WEB DESIGN</span><span>↗</span></div><small style="color:var(--gold)">رابط کاربری</small><h3>وب‌سایت رسمی POMP NET</h3><p>صفحه معرفی رسمی برند با طراحی واکنش‌گرا و پشتیبانی از زبان فارسی.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div><div class="project-link">مشاهده در گیت‌هاب ←</div></a>
 </div><div class="toolkit reveal"><div class="kicker">TECHNOLOGIES</div><div class="toolchips"><span>Cloudflare Workers</span><span>Cloudflare Pages</span><span>Python</span><span>Telegram Bot API</span><span>Docker</span><span>VLESS &amp; Reality</span><span>SQLite</span><span>JavaScript</span><span>Git</span><span>Linux</span></div></div></div></section>
+
+<section class="section support-section" id="support"><div class="wrap"><div class="section-head reveal"><span class="kicker">SUPPORT THE PROJECT</span><h2>حمایت از توسعه پروژه‌ها</h2><p>اگر ابزارها و پروژه‌های POMP NET برایت مفید بوده‌اند، حمایت تو به ادامه توسعه، نگهداری و ارائه قابلیت‌های تازه کمک می‌کند.</p></div><div class="support-panel reveal"><div class="support-copy"><span class="support-badge">✦ همراهی شما، انگیزه ادامه مسیر</span><h3>با حمایتت، قدم بعدی را می‌سازیم.</h3><p>حمایت مالی کاملاً اختیاری است و برای پیشرفت پروژه‌ها، زیرساخت‌ها و بهبود خدمات مجموعه استفاده می‌شود. از اعتماد و همراهی‌ات ممنونیم.</p><div class="tags"><span>PROJECT SUPPORT</span><span>THANK YOU</span><span>POMP NET</span></div></div><div class="support-card"><div class="support-card-top"><span>POMP NET · SUPPORT</span><span>✦</span></div><div class="support-chip"></div><div class="support-label">شماره کارت جهت حمایت</div><div class="support-number" id="supportNumber">6280 2313 1160 5819</div><div class="support-owner"><div><span class="support-label">به نام</span><strong>آقای محمدی</strong></div><button class="copy-card" type="button" id="copyCard">کپی شماره کارت</button></div><div class="copy-note" id="copyNote" aria-live="polite"></div></div></div></div></section>
+
 <section class="section" id="contact"><div class="wrap"><div class="section-head reveal"><span class="kicker">OFFICIAL COMMUNITY</span><h2>کانال‌ها، گروه‌ها و راه‌های ارتباط</h2><p>برای دریافت اطلاعیه‌ها، عضویت در جمع کاربران، آموزش‌ها و پشتیبانی، از مسیرهای رسمی POMP NET MOHAMMAD استفاده کن.</p></div><div class="channel-list">
 <a class="channel-card reveal" href="https://t.me/pompnet" target="_blank" rel="noopener"><span class="channel-icon">➤</span><h3>کانال رسمی تلگرام</h3><p>اخبار، اطلاعیه‌ها، معرفی سرویس‌ها و آخرین به‌روزرسانی‌های POMP NET.</p><span class="channel-handle">@pompnet</span><b>ورود به کانال ←</b></a>
 <a class="channel-card reveal" href="https://t.me/PompNett" target="_blank" rel="noopener"><span class="channel-icon">◉</span><h3>گروه تلگرام POMP NET</h3><p>گفت‌وگو با اعضا، پرسیدن سؤال‌ها و همراهی با جامعه کاربران.</p><span class="channel-handle">t.me/PompNett</span><b>عضویت در گروه ←</b></a>
@@ -113,9 +143,14 @@ h1{font-size:clamp(54px,10.5vw,108px);letter-spacing:-.065em;text-shadow:0 0 34p
 <a class="channel-card reveal" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener"><span class="channel-icon">⌘</span><h3>گیت‌هاب رسمی</h3><p>مخزن‌ها، نسخه‌های منتشرشده، کدها و مستندات پروژه‌ها.</p><span class="channel-handle">PompNetMohammadOfficial</span><b>مشاهده مخزن‌ها ←</b></a>
 </div><footer><span>© <span id="year"></span> POMP NET MOHAMMAD</span><span>NETWORK · AUTOMATION · WEB</span></footer></div></section>
 </main>
-<nav class="bottom-nav"><a class="active" href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#contact">ارتباط</a><a class="lang" href="#home" aria-label="English">EN</a></nav>
+<nav class="bottom-nav"><a class="active" href="#home">خانه</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a><a class="lang" href="#home" aria-label="English">EN</a></nav>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('copyCard').addEventListener('click',async()=>{
+ const number='6280231311605819',note=document.getElementById('copyNote'),button=document.getElementById('copyCard');
+ try{await navigator.clipboard.writeText(number);note.textContent='شماره کارت کپی شد ✓';button.textContent='کپی شد ✓';}
+ catch(e){note.textContent='کپی خودکار در این مرورگر در دسترس نیست؛ شماره را دستی کپی کن.';}
+});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const sections=[...document.querySelectorAll('main section[id]')],nav=[...document.querySelectorAll('.bottom-nav a:not(.lang)')];
