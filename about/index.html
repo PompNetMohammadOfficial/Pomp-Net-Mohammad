@@ -163,6 +163,38 @@ footer a{color:#ff78d0!important}
 @media(max-width:700px){body{background-attachment:scroll}.hero-art{min-height:245px}.profile-article{border-radius:20px}.section{padding-top:30px;padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after{animation:none!important}}
 
+
+/* NEON AURORA — premium finish */
+:root{--pn-bg:#050510;--pn-blue:#39bfff;--pn-violet:#a66bff;--pn-pink:#ff4fc8;--pn-cyan:#63edff}
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 14% 18%,rgba(28,137,255,.16),transparent 35%),radial-gradient(ellipse at 86% 30%,rgba(235,55,190,.13),transparent 34%),radial-gradient(ellipse at 52% 92%,rgba(116,60,255,.13),transparent 42%);opacity:.95}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:radial-gradient(rgba(180,198,255,.42) .65px,transparent .65px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{backdrop-filter:blur(22px) saturate(145%)!important}
+.brand-emblem svg path:nth-of-type(2){stroke:#ff70d0!important}
+.brand-emblem svg circle{fill:#59dfff!important}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(91,157,255,.17);border-radius:30px;padding:clamp(22px,4vw,48px);background:linear-gradient(125deg,rgba(11,17,42,.78),rgba(8,8,25,.55) 52%,rgba(37,10,43,.42));box-shadow:0 30px 100px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;inset:-35% -15%;pointer-events:none;background:radial-gradient(ellipse at 16% 42%,rgba(0,150,255,.18),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(255,52,194,.14),transparent 33%);filter:blur(18px)}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.hero h1{letter-spacing:-.045em;text-wrap:balance}
+.hero .lead{max-width:64ch;color:#d0d3ec}
+.hero-art{min-height:330px;isolation:isolate;overflow:hidden}
+.hero-art:before{animation:pnOrbit 24s linear infinite}
+.hero-art:after{animation:pnOrbit 34s linear infinite reverse}
+.core-mark{position:relative;z-index:2;transform:translateZ(0);font-size:clamp(42px,6vw,66px);letter-spacing:-.08em}
+.core-mark:before{content:"";position:absolute;inset:-18px;border-radius:32px;border:1px solid rgba(98,205,255,.48);box-shadow:0 0 45px rgba(74,157,255,.24),inset 0 0 30px rgba(255,91,203,.12);transform:rotate(45deg);z-index:-1}
+.art-caption{letter-spacing:.18em}
+.orbit-tag{backdrop-filter:blur(14px);box-shadow:0 8px 28px #0008,0 0 20px rgba(83,145,255,.12)}
+.profile-article{position:relative;overflow:hidden}
+.profile-article:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#45caff,#a66bff,#ff4fc8,transparent);opacity:.9}
+.profile-heading h2{font-size:clamp(25px,4vw,42px);line-height:1.55;text-wrap:balance}
+.profile-body{max-width:78ch}
+.profile-body h3{position:relative;padding-right:16px}
+.profile-body h3:before{content:"";position:absolute;right:0;top:.45em;bottom:.45em;width:3px;border-radius:4px;background:linear-gradient(#45caff,#a66bff,#ff4fc8);box-shadow:0 0 13px rgba(165,99,255,.55)}
+.profile-signoff{border-radius:18px}
+@keyframes pnOrbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero{border-radius:22px;padding:22px 17px}.hero-art{min-height:260px}.hero-art .orbit-tag{font-size:9px}.profile-article{padding:22px 17px}.profile-heading h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after{animation:none!important}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pompnet.paroond.ir/#organization","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت","پمپ نت محمد"],"url":"https://pompnet.paroond.ir/","sameAs":["https://github.com/PompNetMohammadOfficial","https://t.me/pompnet","https://t.me/NovaTunneli","https://t.me/PompNett","https://t.me/Myporoxy18","https://chat.whatsapp.com/Fj15hGxZPjc4mvMdE3Fkbn?s=cl&p=a&iam=2","https://www.instagram.com/mohammad_panel_pomp_net/","https://www.youtube.com/@pompnetmohammad_m"]},{"@type":"WebPage","@id":"https://pompnet.paroond.ir/about/#webpage","url":"https://pompnet.paroond.ir/about/","name":"درباره POMP NET MOHAMMAD | پمپ نت","description":"معرفی POMP NET MOHAMMAD و حوزه‌های فعالیت، پروژه‌ها و مسیرهای ارتباط رسمی.","inLanguage":"fa-IR","isPartOf":{"@id":"https://pompnet.paroond.ir/#website"},"about":{"@id":"https://pompnet.paroond.ir/#organization"}},{"@type":"WebSite","@id":"https://pompnet.paroond.ir/#website","url":"https://pompnet.paroond.ir/","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت محمد"]}]}</script>
 <script type="application/ld+json">
@@ -193,10 +225,10 @@ footer a{color:#ff78d0!important}
   <div class="profile-body">
     <p class="profile-lead">پشت نام <strong>POMP NET MOHAMMAD</strong> یک انتخاب ساده اما مهم قرار دارد: فناوری زمانی ارزش دارد که از مرحله حرف و تصویر عبور کند و به چیزی قابل مشاهده، قابل استفاده و قابل بررسی تبدیل شود. نام محمد در هویت این مجموعه حضور دارد؛ هویتی که می‌خواهد به‌جای تکیه بر ادعاهای بزرگ، از مسیر ساخت، انتشار، اصلاح و پاسخ‌گویی شناخته شود.</p>
     <h3>یک نام، یک امضای مستقل</h3>
-    <p>POMP NET MOHAMMAD صرفاً ترکیبی از چند واژه برای یک سربرگ نیست. این نام، امضای بصری و محتوایی مجموعه‌ای است که پروژه‌هایش را با هویت مشخص معرفی می‌کند. انتخاب نشان P/N، استفاده از رنگ‌های تیره در کنار سبز روشن و طلایی، و طراحی رابط‌های راست‌چین و سازگار با موبایل، بخشی از همین تلاش برای ساختن چهره‌ای یکپارچه است. هدف از این هویت آن است که مخاطب در برخورد با صفحه‌ها و مسیرهای رسمی، با یک زبان طراحی منسجم روبه‌رو شود؛ زبانی که در آن جزئیات تزئینی جای کارکرد را نمی‌گیرند.</p>
+    <p>POMP NET MOHAMMAD صرفاً ترکیبی از چند واژه برای یک سربرگ نیست. این نام، امضای بصری و محتوایی مجموعه‌ای است که پروژه‌هایش را با هویت مشخص معرفی می‌کند. انتخاب نشان P/N، استفاده از زمینه مشکی در کنار آبی الکتریکی، بنفش و صورتی نئونی، و طراحی رابط‌های راست‌چین و سازگار با موبایل، بخشی از همین تلاش برای ساختن چهره‌ای یکپارچه است. هدف از این هویت آن است که مخاطب در برخورد با صفحه‌ها و مسیرهای رسمی، با یک زبان طراحی منسجم روبه‌رو شود؛ زبانی که در آن جزئیات تزئینی جای کارکرد را نمی‌گیرند.</p>
     <h3>نگاه محمد به محصول دیجیتال</h3>
     <p>در نگاه POMP NET، یک محصول دیجیتال فقط زمانی کامل‌تر می‌شود که چند پرسش روشن پاسخ بگیرند: چه مسئله‌ای را حل می‌کند؟ استفاده از آن چقدر ساده است؟ در صفحه کوچک موبایل چه تجربه‌ای می‌سازد؟ مسیرهای اصلی آن قابل فهم هستند؟ و آیا می‌توان وضعیت و محدودیت‌هایش را صادقانه توضیح داد؟ این پرسش‌ها معیارهایی هستند که می‌توانند طراحی را از یک ظاهر چشمگیر به تجربه‌ای معنادار نزدیک کنند.</p>
-    <p>به همین دلیل، زیبایی در این مجموعه قرار نیست با شلوغی اشتباه گرفته شود. ترکیب‌بندی، فاصله‌ها، تایپوگرافی فارسی، کنتراست، سرعت دسترسی و واکنش‌گرایی باید در کنار هم کار کنند. رنگ سبز روشن برای تأکید و انرژی بصری، طلایی برای جزئیات و حس ظرافت، و زمینه تیره برای ایجاد تمرکز به کار می‌روند. این انتخاب‌ها زمانی ارزشمندند که خوانایی و استفاده‌پذیری را بهتر کنند.</p>
+    <p>به همین دلیل، زیبایی در این مجموعه قرار نیست با شلوغی اشتباه گرفته شود. ترکیب‌بندی، فاصله‌ها، تایپوگرافی فارسی، کنتراست، سرعت دسترسی و واکنش‌گرایی باید در کنار هم کار کنند. آبی الکتریکی برای وضوح و فناوری، بنفش برای عمق و خلاقیت، صورتی نئونی برای انرژی بصری و زمینه مشکی برای ایجاد تمرکز به کار می‌روند. این انتخاب‌ها زمانی ارزشمندند که خوانایی و استفاده‌پذیری را بهتر کنند.</p>
     <h3>از ایده تا صفحه‌ای که می‌توان دید</h3>
     <p>بخش قابل مشاهده مسیر POMP NET در وب‌سایت رسمی آن قرار دارد: صفحه معرفی مجموعه، صفحه پروژه‌ها و بخش مخزن‌های عمومی. این صفحه‌ها قرار است راهی روشن برای شناخت هویت مجموعه و دسترسی به خروجی‌های منتشرشده فراهم کنند. وجود نشانی مستقیم پروژه‌ها و مخزن‌ها اهمیت دارد؛ زیرا مخاطب می‌تواند به‌جای اتکا به توصیف‌های تبلیغاتی، خودِ صفحه و محتوای در دسترس را بررسی کند.</p>
     <p>در توسعه یک وب‌سایت یا ابزار دیجیتال، جزئیاتی مانند ساختار HTML، نمایش صحیح در اندازه‌های مختلف، پیوندهای سالم، عنوان و توضیحات صفحه، نشانه‌گذاری معنایی و دسترسی‌پذیری اهمیت دارند. هیچ‌کدام به‌تنهایی تضمین‌کننده موفقیت نیستند؛ اما کنار هم پایه‌ای بهتر برای تجربه کاربر و فهم دقیق‌تر محتوای صفحه توسط موتورهای جست‌وجو می‌سازند.</p>
