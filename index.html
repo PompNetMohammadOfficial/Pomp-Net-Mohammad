@@ -508,6 +508,88 @@ footer{border-top:1px solid #b9d8e812;margin-top:35px;padding-top:35px}
  .social{padding:15px}
 }
 </style>
+
+<style id="pomp-net-obsidian-signature">
+/* POMP NET / OBSIDIAN SIGNATURE — additive visual layer; no content or behavior removed */
+:root{--pn-obsidian:#080b10;--pn-ice:#c9dce8;--pn-champagne:#e2c48e;--pn-edge:#344454}
+html{scroll-behavior:smooth}
+body{background-color:var(--pn-obsidian);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#d9bd88;color:#101319}
+:focus-visible{outline:2px solid #c9dce8;outline-offset:4px;border-radius:8px}
+.wrap{width:min(1160px,calc(100% - 52px))}
+header{box-shadow:0 12px 40px #0004}
+.head{gap:20px}
+.logo{position:relative}
+.logo-icon{position:relative;overflow:hidden}
+.logo-icon:after{content:"";position:absolute;inset:-70% 45%;width:35%;transform:rotate(35deg);background:linear-gradient(90deg,transparent,#ffffff26,transparent);animation:pnMetalSweep 7s ease-in-out infinite}
+@keyframes pnMetalSweep{0%,55%{transform:translateX(-180%) rotate(35deg)}85%,100%{transform:translateX(280%) rotate(35deg)}}
+.head-cta{transition:all .25s ease}
+.head-cta:hover{background:#d8b77e14;transform:translateY(-2px);box-shadow:0 8px 24px #d8b77e12}
+.hero{isolation:isolate}
+.hero:after{pointer-events:none}
+.hero-crest{filter:drop-shadow(0 18px 34px #0009)}
+.hero-crest:before,.hero-crest:after{border-style:dashed}
+.crest-core{position:relative;overflow:hidden}
+.crest-core:before{content:"";position:absolute;inset:5px;border:1px solid #d8b77e30;border-radius:inherit}
+.hero-index{max-width:760px;margin:32px auto 0;padding-top:18px;border-top:1px solid #b9d8e81b}
+.hero-index span{font-size:10px;letter-spacing:.16em}
+.hero h2{max-width:790px;text-wrap:balance}
+.hero p{max-width:730px;text-wrap:pretty}
+.actions .btn{min-width:164px}
+.btn,.social,.channel-card,.project,.card{will-change:transform}
+.btn:focus-visible,.social:focus-visible,.channel-card:focus-visible,.project:focus-visible{outline-offset:5px}
+.section{position:relative}
+.section:after{content:"";position:absolute;top:0;right:max(26px,calc((100% - 1160px)/2));width:54px;height:1px;background:linear-gradient(90deg,transparent,#d8b77e99,transparent)}
+.section-head{max-width:850px}
+.section-head .kicker{display:inline-flex;align-items:center;gap:12px}
+.section-head .kicker:after{content:"";width:34px;height:1px;background:#b9d8e87a}
+.cards{gap:20px}
+.card{isolation:isolate;box-shadow:inset 0 1px #ffffff0b,0 18px 48px #0004}
+.card:after,.project:after,.channel-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 85% 12%,#b9d8e817,transparent 34%);transition:opacity .35s ease}
+.card:hover:after,.project:hover:after,.channel-card:hover:after{opacity:1}
+.card h3{letter-spacing:-.02em}
+.card p,.project p,.channel-card p{line-height:2.35}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project{position:relative;isolation:isolate;min-height:270px}
+.project-top{align-items:center}
+.project-top:before{content:"";width:25px;height:1px;background:#d8b77e;display:inline-block;margin-left:9px}
+.tags span{transition:all .2s ease}
+.project:hover .tags span{border-color:#6e8292;color:#e3e8eb}
+.contact-box{box-shadow:inset 0 1px #ffffff0b,0 22px 55px #0004}
+.social{position:relative;overflow:hidden}
+.social:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#d8b77e,#b9d8e8,transparent);transform:scaleX(0);transition:transform .3s ease}
+.social:hover:after{transform:scaleX(1)}
+.support-panel{box-shadow:inset 0 1px #ffffff10,0 28px 80px #0006}
+.support-card{box-shadow:inset 0 1px #ffffff10,0 20px 50px #0005}
+footer{letter-spacing:.12em}
+.bottom-nav{backdrop-filter:blur(24px) saturate(145%)}
+.bottom-nav a,.bottom-nav button{transition:background .2s,color .2s}
+@media(min-width:761px){
+ .hero{min-height:900px}
+ .hero-crest{margin-bottom:38px}
+ .section:nth-of-type(even){background:linear-gradient(90deg,transparent,#b9d8e804 50%,transparent)}
+ .cards .card:nth-child(2){transform:translateY(17px)}
+ .cards .card:nth-child(2):hover{transform:translateY(9px)}
+ .projects .project:nth-child(even){transform:translateY(12px)}
+ .projects .project:nth-child(even):hover{transform:translateY(5px)}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 34px)}
+ .hero{background-size:38px 38px}
+ .hero-index{margin-top:27px;padding:16px 8px 0}
+ .actions .btn{min-width:0;flex:1 1 145px}
+ .section:after{right:18px;width:36px}
+ .cards{gap:14px}
+ .cards .card:nth-child(2),.projects .project:nth-child(even){transform:none}
+ .card,.project,.channel-card{box-shadow:inset 0 1px #ffffff0a,0 12px 34px #0004}
+ .project{min-height:0}
+ .contact-box{box-shadow:inset 0 1px #ffffff0a,0 16px 40px #0004}
+}
+@media(prefers-reduced-motion:reduce){
+ .logo-icon:after{animation:none}
+ .card,.project,.channel-card,.btn,.social{will-change:auto}
+}
+</style>
 </head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon" aria-label="POMP NET"><svg class="header-emblem" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 55 17v30L32 60 9 47V17Z" fill="none" stroke="#e8c879" stroke-width="1.8"/><path d="M19 44V20l13 13 13-13v24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="20" r="3" fill="#8bcfff"/><circle cx="45" cy="20" r="3" fill="#8bcfff"/><circle cx="32" cy="33" r="3" fill="#e8c879"/></svg></span><span>POMP NET<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
