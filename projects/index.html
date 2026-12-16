@@ -85,6 +85,48 @@ footer a{color:var(--acid)}
 @media(max-width:760px){.wrap{width:min(100% - 30px,var(--max))}.head{min-height:65px}.hero{grid-template-columns:1fr;gap:5px;padding:55px 0 35px;min-height:0}.hero-copy{order:1}.visual{order:2;min-height:280px}.visual:before{width:235px;height:235px}.visual:after{width:180px;height:180px}.core{width:128px;height:128px;font-size:41px}.orbit-label.one{top:25px;right:7%}.orbit-label.two{bottom:28px;left:5%}.orbit-label.three{bottom:18px;right:12%}h1{font-size:clamp(34px,9vw,49px)}.lead{font-size:13px}.section-head{display:block}.section-note{margin-top:8px}.project{padding:18px;min-height:210px}.project h3{font-size:16px}.manifesto{grid-template-columns:1fr;padding:20px}.manifesto-mark{display:none}}
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.head{gap:8px}.brand{font-size:13px}.brandmark{width:33px;height:33px}nav{gap:1px}nav a{font-size:10px;padding:7px 8px}.hero{padding-top:42px}.visual{min-height:250px}.visual:before{width:210px;height:210px}.visual:after{width:160px;height:160px}.core{width:116px;height:116px;border-radius:30px;font-size:37px}.core:after{border-radius:22px}.grid{grid-template-columns:1fr;gap:11px}.project{min-height:0;padding:17px}.project-top{margin-bottom:15px}.project-bottom{margin-top:14px}.projects{padding-bottom:48px}.manifesto{margin-bottom:48px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* POMP NET signature layer — premium project gallery */
+:root{--acid:#c9f28a;--gold:#e8c98d;--mint:#9ce2bd;--line:rgba(207,231,201,.15)}
+body{background:radial-gradient(ellipse at 82% -8%,rgba(153,205,111,.19),transparent 36%),radial-gradient(ellipse at 3% 42%,rgba(204,171,105,.11),transparent 32%),#080b09}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 50% 20%,transparent 0 35%,rgba(0,0,0,.2) 100%)}
+header{background:rgba(7,11,8,.82);box-shadow:0 12px 35px rgba(0,0,0,.13)}
+.brandmark{position:relative;overflow:hidden;border-radius:12px 12px 12px 4px;box-shadow:0 0 28px rgba(201,242,138,.12),inset 0 0 20px rgba(201,242,138,.1)}
+.brandmark:after{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.25) 50%,transparent 62%);transform:translateX(-70%);animation:brandshine 7s ease-in-out infinite}
+@keyframes brandshine{0%,72%,100%{transform:translateX(-70%)}88%{transform:translateX(70%)}}
+.hero{padding-top:88px;padding-bottom:76px}
+.kicker{padding:7px 12px;border:1px solid rgba(201,242,138,.2);border-radius:30px;background:rgba(201,242,138,.045);font-size:9px}
+h1{letter-spacing:-1.9px;text-wrap:balance}
+h1 span{background:linear-gradient(100deg,#e6f9c5 0%,#c9f28a 48%,#e8c98d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.lead{font-size:14px;max-width:620px}
+.visual{filter:drop-shadow(0 22px 40px rgba(0,0,0,.18))}
+.visual:before{border-style:dashed;animation:orbitspin 48s linear infinite}
+.visual:after{box-shadow:0 0 35px rgba(232,201,141,.06);animation:orbitspin 34s linear infinite reverse}
+@keyframes orbitspin{to{transform:rotate(335deg)}}
+.core{border-radius:34px 34px 34px 12px;box-shadow:0 0 85px rgba(201,242,138,.16),inset 0 0 40px rgba(201,242,138,.1)}
+.orbit-label{backdrop-filter:blur(14px);border-color:rgba(201,242,138,.2)}
+.section-head{margin-bottom:26px}
+.section-index{color:var(--gold)}
+.project{border-radius:21px;background:linear-gradient(145deg,rgba(23,34,25,.94),rgba(10,15,11,.98));box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.project:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,rgba(201,242,138,.075),transparent 38%);opacity:.65}
+.project-icon{border-radius:14px 14px 14px 5px;background:linear-gradient(145deg,rgba(201,242,138,.11),rgba(232,201,141,.035))}
+.project h3{letter-spacing:-.25px}
+.project p{font-size:12px}
+.project-bottom{position:relative;z-index:1}
+.manifesto{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(232,201,141,.085),rgba(201,242,138,.045),rgba(13,20,14,.2));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.manifesto:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(232,201,141,.12);border-radius:50%;left:-90px;top:-130px;box-shadow:0 0 0 22px rgba(232,201,141,.018),0 0 0 45px rgba(232,201,141,.012)}
+.archive-callout{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 26px;padding:20px 22px;border:1px solid rgba(201,242,138,.2);border-radius:18px;background:linear-gradient(105deg,rgba(201,242,138,.075),rgba(17,26,18,.72));overflow:hidden}
+.archive-callout:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,var(--acid),transparent)}
+.archive-copy{position:relative;z-index:1}
+.archive-copy b{display:block;font-size:14px;margin-bottom:3px}
+.archive-copy p{margin:0;color:var(--muted);font-size:11px;line-height:2}
+.archive-callout .btn{flex:none}
+.credit{color:#d8e4d3;font-weight:700}
+.credit strong{color:var(--acid);font-weight:900}
+@media(max-width:760px){.hero{padding-top:54px;padding-bottom:48px}.archive-callout{align-items:flex-start;flex-direction:column;padding:18px}.archive-callout .btn{width:100%}}
+@media(max-width:480px){.hero{padding-top:43px}.archive-copy b{font-size:13px}.archive-callout{margin-bottom:20px}.visual:before{animation-duration:60s}.visual:after{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){.visual:before,.visual:after,.brandmark:after{animation:none!important}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pompnet.paroond.ir/#organization","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت","پمپ نت محمد"],"url":"https://pompnet.paroond.ir/","sameAs":["https://github.com/PompNetMohammadOfficial","https://t.me/pompnet","https://www.instagram.com/mohammad_panel_pomp_net/","https://www.youtube.com/@pompnetmohammad_m"]},{"@type":"WebPage","@id":"https://pompnet.paroond.ir/projects/#webpage","url":"https://pompnet.paroond.ir/projects/","name":"پروژه‌های POMP NET MOHAMMAD","description":"نمایشگاه رسمی پروژه‌های POMP NET MOHAMMAD؛ معرفی پروژه‌های نرم‌افزاری، ابزارهای تلگرام، اپلیکیشن اندروید، پنل‌های مدیریتی و زیرساخت وب.","inLanguage":"fa-IR","isPartOf":{"@id":"https://pompnet.paroond.ir/#website"},"about":{"@id":"https://pompnet.paroond.ir/#organization"}},{"@type":"WebSite","@id":"https://pompnet.paroond.ir/#website","url":"https://pompnet.paroond.ir/","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت محمد"]}]}
@@ -101,13 +143,17 @@ footer a{color:var(--acid)}
 <div class="hero-copy">
 <div class="kicker">POMP NET MOHAMMAD · PROJECT ARCHIVE</div>
 <h1>ایده‌ها، وقتی<br><span>به واقعیت تبدیل می‌شوند.</span></h1>
-<p class="lead">به فضای پروژه‌های POMP NET خوش آمدی؛ جایی برای دیدن مسیر ساخت، ابزارها و تجربه‌هایی که با نگاه مستقل، طراحی هدفمند و توجه به جزئیات شکل می‌گیرند. هر پروژه بخشی از یک مسیر بزرگ‌تر است: ساختن تجربه‌های دیجیتال کاربردی، دقیق و ماندگار.</p>
-<div class="hero-actions"><a class="btn primary" href="#project-list">کاوش پروژه‌ها <span aria-hidden="true">↙</span></a><a class="btn secondary" href="/about/">داستان POMP NET</a></div>
+<p class="lead">به جهان پروژه‌های POMP NET MOHAMMAD خوش آمدی؛ ویترینی از ایده‌هایی که با طراحی مستقل، مهندسی دقیق و وسواس در جزئیات به تجربه‌های دیجیتال تبدیل می‌شوند. از ابزارهای هوشمند و اتوماسیون تا اپلیکیشن، پنل و زیرساخت وب؛ هر مسیر با یک هدف شکل می‌گیرد: ساخت محصولی کاربردی، قابل اتکا و ماندگار. اینجا فقط فهرست لینک‌ها را نمی‌بینی؛ ردّ فکر، طراحی و توسعه را در کنار هم دنبال می‌کنی.</p>
+<div class="hero-actions"><a class="btn primary" href="#project-list">کاوش پروژه‌ها <span aria-hidden="true">↙</span></a><a class="btn secondary" href="/about/">داستان POMP NET</a><a class="btn secondary" href="/github/">آرشیو مخزن‌ها ↗</a></div>
 </div>
 <div class="visual" aria-hidden="true"><span class="spark a"></span><span class="spark b"></span><div class="core">P/N</div><span class="orbit-label one">DIGITAL SYSTEMS</span><span class="orbit-label two">BUILD · CREATE</span><span class="orbit-label three">INDEPENDENT STUDIO</span></div>
 </section>
 <section class="projects" id="project-list">
 <div class="section-head"><div><div class="section-index">01 / PROJECT COLLECTION</div><h2>مجموعه پروژه‌ها</h2></div><p class="section-note">چهار مسیر معرفی‌شده در وب‌سایت رسمی؛ برای ورود به جزئیات، هر بخش را انتخاب کن.</p></div>
+<section class="archive-callout" aria-label="آرشیو مخزن‌های رسمی">
+<div class="archive-copy"><b>پشت هر محصول، یک مسیر واقعی از ساخت وجود دارد.</b><p>برای مشاهده مخزن‌های عمومی، کدها و پروژه‌های منتشرشدهٔ مجموعه، وارد آرشیو رسمی گیت‌هاب شو.</p></div>
+<a class="btn primary" href="/github/">مشاهده آرشیو گیت‌هاب <span aria-hidden="true">↗</span></a>
+</section>
 <div class="grid">
 <a class="project" href="/projects/telegram/"><div class="project-top"><span class="project-icon" aria-hidden="true">⌘</span><span class="project-no">PROJECT / 01</span></div><h3>ربات‌ها و اتوماسیون تلگرام</h3><p>ابزارها و تجربه‌های مبتنی بر تلگرام؛ با تمرکز بر ساده‌سازی فرایندها و ساخت قابلیت‌های کاربردی.</p><div class="project-bottom"><span>مشاهده مسیر پروژه</span><span class="arrow" aria-hidden="true">↗</span></div></a>
 <a class="project" href="/projects/android/"><div class="project-top"><span class="project-icon" aria-hidden="true">◈</span><span class="project-no">PROJECT / 02</span></div><h3>اپلیکیشن اندروید Pomp Net</h3><p>مسیر توسعه اپلیکیشن موبایل و تجربه‌ای متمرکز بر دسترسی ساده، رابط کاربری و کاربرد روزمره.</p><div class="project-bottom"><span>مشاهده مسیر پروژه</span><span class="arrow" aria-hidden="true">↗</span></div></a>
@@ -117,5 +163,5 @@ footer a{color:var(--acid)}
 </section>
 <section class="manifesto"><div><strong>ساختن، فقط شروع کار است؛ بهتر ساختن، مسیر ماست.</strong><p>در POMP NET، طراحی و توسعه با توجه به جزئیات، تجربه کاربری و عملکرد واقعی پیش می‌رود. این صفحه ویترین پروژه‌های معرفی‌شده است؛ برای وضعیت و نسخه هر محصول، مرجع همان پروژه را بررسی کن.</p></div><div class="manifesto-mark">P/N</div></section>
 </main>
-<footer><div class="wrap foot"><span>© POMP NET MOHAMMAD · تمامی حقوق محفوظ است.</span><span>ساخته‌شده با دقت و هویت مستقل · <a href="https://t.me/pompnet">ارتباط در تلگرام</a></span></div></footer>
+<footer><div class="wrap foot"><span>© POMP NET MOHAMMAD · تمامی حقوق محفوظ است.</span><span class="credit">طراحی، کدنویسی و توسعه توسط تیم <strong>POMP NET MOHAMMAD</strong> · <a href="https://t.me/pompnet">ارتباط در تلگرام</a></span></div></footer>
 </body></html>
