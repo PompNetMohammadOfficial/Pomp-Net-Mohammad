@@ -33,12 +33,12 @@ def slugify(name):
 
 
 def public_name(repo):
-    if repo.get("name") == "sog_v2ryng":
+    if repo.get("name") == "PompNetMohammadOfficial":
         return "POMP NET MOHAMMAD"
     return repo["name"]
 
 def public_description(repo):
-    if repo.get("name") == "sog_v2ryng":
+    if repo.get("name") == "PompNetMohammadOfficial":
         return "POMP NET MOHAMMAD یک هویت مستقل در دنیای فناوری و مهندسی دیجیتال است؛ مجموعه‌ای از پروژه‌ها، ابزارها و راهکارهای نرم‌افزاری با تمرکز بر طراحی دقیق، زیرساخت پایدار، تجربه کاربری حرفه‌ای و دسترسی شفاف به کد و مستندات. این صفحه، درگاه رسمی معرفی پروژه و مسیرهای ارتباطی مجموعه."
     return (repo.get("description") or
         f'معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD؛ همراه با دسترسی مستقیم به مخزن اصلی و اطلاعات فنی.')
@@ -51,14 +51,15 @@ def date_only(value):
 used = set()
 repo_slugs = {}
 for repo in repos:
-    slug = "pomp-net-mohammad" if repo.get("name") == "sog_v2ryng" else slugify(repo["name"])
+    slug = "pomp-net-mohammad" if repo.get("name") == "PompNetMohammadOfficial" else slugify(repo["name"])
     if slug in used:
         slug += "-" + str(repo["id"])[-6:]
     used.add(slug)
     repo_slugs[repo["id"]] = slug
 
     page_url = f"{BASE}/projects/{slug}/"
-    repo_url = repo["html_url"]
+    is_profile = repo.get("name") == "PompNetMohammadOfficial"
+    repo_url = "https://github.com/PompNetMohammadOfficial" if is_profile else repo["html_url"]
     name = esc(public_name(repo))
     description_raw = public_description(repo)
     title = f'POMP NET MOHAMMAD | {description_raw[:90]}'
@@ -76,18 +77,46 @@ for repo in repos:
     default_branch = esc(repo.get("default_branch") or "main")
     license_name = esc((repo.get("license") or {}).get("spdx_id") or "در مخزن مشخص نشده")
     visibility = "عمومی"
-    structured = {
-        "@context": "https://schema.org",
-        "@type": "SoftwareSourceCode",
-        "name": public_name(repo),
-        "description": description_raw,
-        "codeRepository": repo_url,
-        "programmingLanguage": repo.get("language"),
-        "dateCreated": created,
-        "dateModified": updated,
-        "url": page_url,
-        "isPartOf": {"@type": "WebSite", "name": "POMP NET MOHAMMAD", "url": BASE + "/"},
-    }
+    if is_profile:
+        metrics_html = """<div class="meta">
+<div class="item"><b>نوع صفحه</b><span>پروفایل رسمی GitHub</span></div>
+<div class="item"><b>نام حساب</b><span>PompNetMohammadOfficial</span></div>
+<div class="item"><b>دسترسی</b><span>مخازن عمومی مجموعه</span></div>
+<div class="item"><b>نشانی رسمی</b><span>github.com/PompNetMohammadOfficial</span></div>
+</div>"""
+        about_text = "این صفحه، ویترین رسمی مجموعه POMP NET MOHAMMAD است و به حساب اصلی GitHub مجموعه متصل می‌شود. از طریق این حساب می‌توانی همه مخازن عمومی، پروژه‌ها، کدها و مستندات رسمی را مشاهده کنی. این نشانی، پروفایل اصلی GitHub است و نه یک مخزن کد مستقل."
+        access_label = "ورود به پروفایل اصلی POMP NET MOHAMMAD در GitHub ↗"
+        address_label = "نشانی اصلی پروفایل GitHub:"
+        address_link_label = "مشاهده پروفایل رسمی در GitHub ↗"
+    else:
+        metrics_html = f"""{metrics_html}"""
+        about_text = "این صفحه، معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست."
+        access_label = "ورود به مخزن اصلی همین پروژه در GitHub ↗"
+        address_label = "نشانی اصلی مخزن:"
+        address_link_label = "مشاهده مخزن اصلی در GitHub ↗"
+    if is_profile:
+        structured = {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": public_name(repo),
+            "description": description_raw,
+            "url": page_url,
+            "sameAs": ["https://github.com/PompNetMohammadOfficial"],
+            "isPartOf": {"@type": "WebSite", "name": "POMP NET MOHAMMAD", "url": BASE + "/"},
+        }
+    else:
+        structured = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "name": public_name(repo),
+            "description": description_raw,
+            "codeRepository": repo_url,
+            "programmingLanguage": repo.get("language"),
+            "dateCreated": created,
+            "dateModified": updated,
+            "url": page_url,
+            "isPartOf": {"@type": "WebSite", "name": "POMP NET MOHAMMAD", "url": BASE + "/"},
+        }
     schema = json.dumps(structured, ensure_ascii=False).replace("</", "<\\/")
     page = f'''<!doctype html>
 <html lang="fa" dir="rtl">
@@ -123,8 +152,8 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 <div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← پروژه‌های رسمی</div>
 <h1>POMP NET MOHAMMAD</h1>
 <p class="description">{description}</p>
-<h2>درباره این مخزن</h2>
-<p>این صفحه، معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست.</p>
+<h2>{'درباره پروفایل رسمی مجموعه' if is_profile else 'درباره این مخزن'}</h2>
+<p>{about_text}</p>
 {('<div class="tags" aria-label="موضوعات مخزن">'+topics_html+'</div>') if topics_html else ''}
 <div class="meta">
 <div class="item"><b>زبان اصلی ثبت‌شده</b><span>{language}</span></div>
@@ -137,14 +166,14 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 <div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>{updated}</span></div>
 </div>
 <div class="actions">
-<a class="btn" href="{repo_url}" target="_blank" rel="noopener noreferrer">ورود به مخزن اصلی همین پروژه در GitHub ↗</a>
+<a class="btn" href="{repo_url}" target="_blank" rel="noopener noreferrer">{access_label}</a>
 <a class="btn secondary" href="/projects/">بازگشت به نمایشگاه پروژه‌ها</a>
 </div>
-<p><small>نشانی اصلی مخزن: <a href="{repo_url}" target="_blank" rel="noopener noreferrer">مشاهده مخزن اصلی در GitHub ↗</a></small></p>
+<p><small>{address_label} <a href="{repo_url}" target="_blank" rel="noopener noreferrer">{address_link_label}</a></small></p>
 <footer>© POMP NET MOHAMMAD · اطلاعات فنی و آمار بالا از داده‌های عمومی مخزن GitHub در زمان همگام‌سازی استخراج شده‌اند. آخرین همگام‌سازی: {datetime.now(timezone.utc).date().isoformat()}.</footer>
 </main></body></html>'''
 
-    if repo.get("name") == "sog_v2ryng":
+    if repo.get("name") == "PompNetMohammadOfficial":
         signature_css = "/* POMP NET MOHAMMAD · NEON ORBIT SIGNATURE */\n:root{color-scheme:dark;--bg:#050510;--panel:#0c1024;--panel2:#111630;--line:rgba(116,151,255,.22);--white:#f5f4ff;--muted:#a9aecb;--blue:#1677ff;--violet:#a020f0;--ice:#9bbaff}\n*{box-sizing:border-box}html{scroll-behavior:smooth}\nbody{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 82% 2%,rgba(22,119,255,.23),transparent 31%),radial-gradient(ellipse at 8% 38%,rgba(160,32,240,.20),transparent 29%),radial-gradient(ellipse at 80% 90%,rgba(22,119,255,.10),transparent 30%),linear-gradient(180deg,#080b20 0%,#050510 72%);color:var(--white);font-family:Vazirmatn,Tahoma,Arial,sans-serif;line-height:1.9;padding:34px 0}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.20;background-image:linear-gradient(rgba(150,170,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,170,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}\nbody:after{content:\"\";position:fixed;width:340px;height:340px;border:1px solid rgba(160,32,240,.14);border-radius:50%;right:-210px;top:24%;box-shadow:0 0 0 24px rgba(22,119,255,.025),0 0 0 60px rgba(160,32,240,.02);pointer-events:none}\nmain{position:relative;width:min(1080px,calc(100% - 28px));margin:0 auto;padding:clamp(20px,5vw,58px);border:1px solid rgba(91,128,255,.28);border-radius:32px;background:linear-gradient(145deg,rgba(12,16,36,.97),rgba(7,8,22,.985) 60%,rgba(16,12,39,.97));box-shadow:0 32px 110px #000c,0 0 0 7px rgba(22,119,255,.035),0 0 90px rgba(22,119,255,.11);overflow:hidden}\nmain:before{content:\"\";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#1677ff,#a020f0,#8eb6ff,transparent)}\nmain:after{content:\"POMP / NET\";position:absolute;left:-18px;top:300px;transform:rotate(-90deg);font-size:10px;letter-spacing:5px;color:#aab8ff18;font-weight:900;pointer-events:none}\n.brand{display:inline-flex;align-items:center;gap:11px;color:#9bbaff;font-size:11px;letter-spacing:2px;font-weight:900}\n.brand:before{content:\"PN\";display:grid;place-items:center;width:38px;height:38px;border:1px solid #438dff88;border-radius:13px;background:linear-gradient(145deg,#1677ff38,#a020f028);color:#fff;letter-spacing:0;font-size:13px;box-shadow:0 0 28px #1677ff35,inset 0 0 15px #a020f022}\n.crumb{font-size:12px;color:#a9aecb;margin:22px 0 28px}.crumb a{color:#9bbaff;text-decoration:none}\n.hero{position:relative;display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center;padding:clamp(24px,5vw,48px);margin:0 -4px 38px;border:1px solid rgba(105,143,255,.3);border-radius:28px;background:radial-gradient(circle at 87% 45%,rgba(160,32,240,.22),transparent 28%),radial-gradient(circle at 12% 90%,rgba(22,119,255,.17),transparent 36%),linear-gradient(125deg,#111a3b,#0c1027 58%,#17102d);overflow:hidden;isolation:isolate}\n.hero:before{content:\"\";position:absolute;width:270px;height:270px;right:9%;top:-85px;border:1px solid #438dff44;border-radius:50%;box-shadow:0 0 0 18px #1677ff0c,0 0 0 43px #a020f00a,0 0 60px #1677ff18;z-index:-1}\n.hero:after{content:\"\";position:absolute;width:480px;height:480px;right:-80px;top:-210px;border:1px dashed #a020f044;border-radius:50%;z-index:-1;animation:orbit 35s linear infinite}\n@keyframes orbit{to{transform:rotate(360deg)}}\n.hero-copy{position:relative;z-index:1}.hero-kicker,.section-label{font-size:10px;letter-spacing:2px;color:#8eb6ff;font-weight:900;text-transform:uppercase}\nh1{font-size:clamp(32px,6.6vw,60px);line-height:1.25;margin:14px 0;background:linear-gradient(100deg,#fff 4%,#b7caff 44%,#5a91ff 70%,#c77aff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px;text-shadow:0 0 35px #1677ff18}\n.description{font-size:16px;max-width:660px;color:#d0d5f3;margin:0}\n.hero-mark{position:relative;z-index:1;width:150px;height:150px;justify-self:center;display:grid;place-items:center;border:1px solid #438dff88;border-radius:42px;transform:rotate(45deg);background:linear-gradient(145deg,#1677ff25,#a020f01c);box-shadow:0 0 65px #1677ff25,inset 0 0 32px #a020f01c}\n.hero-mark:before,.hero-mark:after{content:\"\";position:absolute;inset:13px;border:1px solid #a020f077;border-radius:32px}.hero-mark:after{inset:-16px;border-color:#8eb6ff66;border-radius:54px}\n.hero-mark span{transform:rotate(-45deg);font-size:39px;font-weight:950;letter-spacing:-4px;color:#fff;text-shadow:0 0 14px #1677ff,0 0 32px #a020f0}\nh2{font-size:21px;margin:12px 0;color:#f5f4ff}p{color:var(--muted)}main>h2{margin-top:30px}\nmain>h2:before{content:\"\";display:inline-block;width:22px;height:2px;background:linear-gradient(90deg,#1677ff,#a020f0);vertical-align:middle;margin-left:10px}\n.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:20px 0 30px}\n.item{position:relative;padding:16px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(22,119,255,.045));min-height:88px;transition:transform .22s,border-color .22s,box-shadow .22s}\n.item:hover{transform:translateY(-4px);border-color:#438dff88;box-shadow:0 12px 35px #1677ff16}\n.item b{display:block;color:#b78aff;font-size:11px;margin-bottom:5px}.item span{font-size:14px;color:#f5f4ff;overflow-wrap:anywhere}\n.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tag{border:1px solid #1677ff55;background:#1677ff12;border-radius:30px;padding:4px 12px;font-size:12px;color:#cbd6ff}\n.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:14px;background:linear-gradient(105deg,#1677ff,#684cff 55%,#a020f0);color:#fff;font-weight:900;text-decoration:none;box-shadow:0 10px 32px #1677ff35,0 0 22px #a020f020;transition:transform .2s,filter .2s}\n.btn:hover{transform:translateY(-3px);filter:brightness(1.13)}.secondary{background:rgba(20,25,54,.9);color:#e5e9ff;border:1px solid #8eb6ff66;box-shadow:none}\na{color:#9bbaff}small{color:#a9aecb}\n.contact-zone{position:relative;margin-top:42px;padding:clamp(18px,4vw,30px);border:1px solid rgba(115,132,255,.25);border-radius:26px;background:radial-gradient(circle at 100% 0%,rgba(160,32,240,.13),transparent 34%),linear-gradient(145deg,rgba(16,21,49,.92),rgba(9,11,29,.95));overflow:hidden}\n.contact-zone:before{content:\"\";position:absolute;width:180px;height:180px;left:-90px;bottom:-100px;border:1px solid #1677ff55;border-radius:50%;box-shadow:0 0 0 18px #1677ff0a,0 0 0 38px #a020f00a;pointer-events:none}\n.contact-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:8px 0 22px}.contact-heading h2{margin:4px 0 0;font-size:clamp(21px,4vw,28px)}.contact-heading p{max-width:310px;font-size:12px;margin:0}\n.contact-overline{font-size:9px;letter-spacing:2px;color:#b78aff;font-weight:900}\n.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}\n.social-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:14px;border:1px solid rgba(116,151,255,.2);border-radius:17px;background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(22,119,255,.035));color:#f5f4ff;text-decoration:none;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}\n.social-card:before{content:\"\";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#1677ff,#a020f0);opacity:.85}\n.social-card:hover{transform:translateY(-3px);border-color:#8b9cff88;box-shadow:0 12px 30px #1677ff18}\n.social-symbol{flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;border:1px solid #438dff66;border-radius:14px;background:linear-gradient(145deg,#1677ff2b,#a020f024);color:#cbd6ff;font-size:11px;font-weight:950;letter-spacing:1px}\n.social-copy{display:grid;min-width:0;gap:1px}.social-copy b{font-size:13px;color:#f5f4ff}.social-copy small{font-size:11px;direction:ltr;text-align:right;overflow-wrap:anywhere}\n.social-arrow{margin-right:auto;color:#b78aff;font-size:18px}\n.telegram .social-symbol{border-radius:50%;box-shadow:0 0 20px #1677ff20}.violet .social-symbol{border-radius:12px 20px 12px 20px;border-color:#a020f066}.instagram .social-symbol{background:linear-gradient(135deg,#1677ff33,#a020f044)}.youtube .social-symbol{border-radius:12px;background:linear-gradient(135deg,#a020f033,#1677ff22)}.whatsapp .social-symbol{border-radius:50%;border-color:#8b79ff66}.github .social-symbol{border-radius:13px 13px 22px 13px}\n.contact-note{display:flex;align-items:center;gap:9px;margin-top:18px;color:#a9aecb;font-size:11px}\n.pulse-dot{width:7px;height:7px;border-radius:50%;background:#8c79ff;box-shadow:0 0 12px #a020f0;animation:pulse 1.8s infinite}\n@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #a020f0}}\nfooter{border-top:1px solid var(--line);padding-top:20px;margin-top:30px;color:#8b8ba8;font-size:11px}\n@media(max-width:680px){body{padding:14px 0}main{border-radius:23px}.hero{grid-template-columns:1fr;padding:24px}.hero-mark{grid-row:1;width:96px;height:96px;border-radius:30px;margin:6px auto 10px}.hero-mark:before{inset:9px;border-radius:23px}.hero-mark:after{inset:-9px}.hero-mark span{font-size:27px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.description{font-size:14px}.contact-heading{display:block}.contact-heading p{margin-top:8px}.social-grid{grid-template-columns:1fr}.social-card{padding:12px}.social-copy b{font-size:12px}}\n@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}"
         page = re.sub(r"<style>.*?</style>", "<style>\n" + signature_css + "\n</style>", page, count=1, flags=re.S)
         page = page.replace("<body><main>", '<body><main class="signature-shell">')
