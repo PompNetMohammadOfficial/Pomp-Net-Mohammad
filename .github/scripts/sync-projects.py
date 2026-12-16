@@ -48,7 +48,8 @@ for repo in repos:
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(html,encoding="utf-8")
 # Rebuild sitemap with canonical URLs for all current repositories.
-urls=[f"{BASE}/",f"{BASE}/about/",f"{BASE}/projects/",f"{BASE}/github/"]
+urls=[f"{BASE}/",f"{BASE}/about/",f"{BASE}/projects/",f"{BASE}/github/",f"{BASE}/links/"]
+urls += [f"{BASE}/links/telegram-channel/",f"{BASE}/links/telegram-group/",f"{BASE}/links/telegram-proxy/",f"{BASE}/links/telegram-support/",f"{BASE}/links/github/",f"{BASE}/links/instagram/",f"{BASE}/links/youtube/",f"{BASE}/links/whatsapp/"]
 urls += [f"{BASE}/projects/{slug}/" for slug in used]
 urlset=ET.Element("urlset",{"xmlns":"http://www.sitemaps.org/schemas/sitemap/0.9"})
 for url in urls:
