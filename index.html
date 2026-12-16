@@ -898,3 +898,107 @@ header{
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="pomp-net-micro-atelier">
+/* Original POMP NET art direction: compact editorial grid + orbital insignia */
+:root{--pn-gold:#e7c994;--pn-ice:#b8d7e8;--pn-ink:#080b10}
+.wrap{width:min(1080px,calc(100% - 42px))}
+header{height:68px}
+.logo-icon{width:36px;height:36px}
+.links{gap:20px}
+.hero{
+ min-height:0!important;
+ padding:76px 0 84px!important;
+ background-size:46px 46px!important;
+}
+.hero:before{inset:7% 17% auto!important;height:330px!important;opacity:.72}
+.hero:after{width:88%!important;height:230px!important;bottom:-115px!important}
+.hero-crest{
+ width:112px!important;height:112px!important;margin-bottom:22px!important;
+ box-shadow:0 0 0 6px #e5c58b0c,0 0 0 13px #a9d8ee08,0 14px 48px #000b,0 0 42px #e5c58b20!important
+}
+.crest-core{width:66px!important;height:66px!important}
+.crest-core:after{font-size:39px!important}
+.brand-title{font-size:clamp(44px,7vw,76px)!important;margin:18px 0 12px!important;letter-spacing:-.07em!important}
+.hero h2{font-size:clamp(19px,2.4vw,27px)!important;line-height:1.55!important}
+.hero p{font-size:13px!important;line-height:2!important;max-width:620px!important}
+.hero-index{margin-top:22px!important;padding-top:13px!important}
+.actions{gap:10px!important;margin-top:22px!important}
+.actions .btn{min-width:142px!important;padding:11px 17px!important}
+.section{padding-top:64px!important;padding-bottom:58px!important}
+.section-head{margin-bottom:24px!important}
+.section-head h2{font-size:clamp(23px,3vw,34px)!important;line-height:1.5!important}
+.section-head p{font-size:12px!important;line-height:1.9!important;max-width:620px}
+.section-head:after{margin-top:7px!important;font-size:9px!important;letter-spacing:.18em!important}
+.cards{gap:13px!important}
+.card,.project,.channel-card,.support-card{border-radius:16px!important}
+.card{padding:19px!important}
+.card h3,.project h3,.channel-card h3{font-size:15px!important}
+.card p,.project p,.channel-card p{font-size:12px!important;line-height:1.9!important}
+.project{padding:18px!important}
+.project-top{margin-bottom:12px!important;padding-bottom:10px!important}
+.project-link{font-size:11px!important;padding:9px 13px!important}
+.tags{gap:6px!important;margin-top:12px!important}
+.tags span,.toolchips span{font-size:10px!important;padding:5px 9px!important}
+.about-grid{gap:14px!important}
+.about-main,.about-side{padding:20px!important}
+.about-main p,.about-side p{font-size:12px!important;line-height:2!important}
+.about-stat{padding:12px!important}
+.support-panel{padding:22px!important}
+.support-card{padding:17px!important}
+.support-number{font-size:clamp(23px,4vw,36px)!important}
+.channel-list{gap:10px!important}
+.channel-card{padding:14px!important;min-height:0!important}
+.channel-icon{width:42px!important;height:42px!important}
+.channel-card h3{margin-bottom:3px!important}
+.channel-card p{margin:0!important}
+.signature-footer{padding-top:24px!important;padding-bottom:34px!important}
+.bottom-nav{min-height:58px!important}
+.bottom-nav a{font-size:11px!important}
+.section-head .kicker{font-size:9px!important;letter-spacing:.14em}
+.kicker{font-size:9px!important;padding:6px 10px!important}
+.pill{font-size:10px!important;padding:6px 10px!important}
+/* Distinctive editorial index marks, not stock-template decoration */
+#capabilities .section-head:before{content:"01 / FIELD NOTES";display:block;color:#9eb9c9;font:9px "DM Mono",monospace;letter-spacing:.2em;margin-bottom:8px;opacity:.8}
+#projects .section-head:before{content:"02 / SELECTED WORK";display:block;color:#d9bd8c;font:9px "DM Mono",monospace;letter-spacing:.2em;margin-bottom:8px;opacity:.8}
+#about .section-head:before{content:"03 / THE SIGNATURE";display:block;color:#9eb9c9;font:9px "DM Mono",monospace;letter-spacing:.2em;margin-bottom:8px;opacity:.8}
+#support .section-head:before{content:"04 / KEEP IT MOVING";display:block;color:#d9bd8c;font:9px "DM Mono",monospace;letter-spacing:.2em;margin-bottom:8px;opacity:.8}
+#contact .section-head:before{content:"05 / CONNECTIONS";display:block;color:#9eb9c9;font:9px "DM Mono",monospace;letter-spacing:.2em;margin-bottom:8px;opacity:.8}
+#capabilities .section-head:after,#projects .section-head:after,#about .section-head:after,#support .section-head:after,#contact .section-head:after{content:"✦  ────────  ✧"}
+.card:after,.project:after,.channel-card:after{content:"✧  ✦"!important;font-size:10px!important;letter-spacing:3px!important;opacity:.6}
+.card:hover,.project:hover,.channel-card:hover,.support-card:hover{transform:translateY(-3px)!important}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)!important}
+ header{height:60px!important}
+ .links{gap:12px!important}
+ .hero{padding:55px 0 64px!important}
+ .hero-crest{width:92px!important;height:92px!important;margin-bottom:17px!important}
+ .crest-core{width:55px!important;height:55px!important}
+ .crest-core:after{font-size:32px!important}
+ .brand-title{font-size:clamp(39px,12vw,58px)!important;margin:14px 0 8px!important}
+ .hero h2{font-size:18px!important}
+ .hero p{font-size:11px!important;line-height:1.9!important}
+ .hero-index{margin-top:16px!important;padding-top:10px!important}
+ .hero-index span{font-size:8px!important}
+ .actions{gap:8px!important}
+ .actions .btn{min-width:0!important;padding:10px 13px!important;font-size:11px!important}
+ .section{padding-top:45px!important;padding-bottom:40px!important}
+ .section-head{margin-bottom:17px!important}
+ .section-head h2{font-size:23px!important}
+ .section-head p{font-size:11px!important}
+ .cards{gap:9px!important}
+ .card{padding:14px!important}
+ .project{padding:14px!important}
+ .about-main,.about-side{padding:15px!important}
+ .support-panel{padding:16px!important}
+ .support-card{padding:13px!important}
+ .channel-card{padding:11px!important}
+ .channel-icon{width:36px!important;height:36px!important}
+ .bottom-nav{min-height:54px!important}
+}
+@media(min-width:761px){
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .projects{gap:13px!important}
+ .channel-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.card,.project,.channel-card,.support-card{transition:none!important}}
+</style>
