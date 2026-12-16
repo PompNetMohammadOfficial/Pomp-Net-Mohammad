@@ -12,7 +12,7 @@ repos=[]
 for page in range(1, 6):
     req=urllib.request.Request(f"https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}&sort=updated",headers=headers)
     with urllib.request.urlopen(req,timeout=30) as response: batch=json.load(response)
-    repos.extend([r for r in batch if not r.get("private") and not r.get("archived")])
+    repos.extend([r for r in batch if not r.get("private")])
     if len(batch)<100: break
 def slugify(name):
     slug=re.sub(r"[^a-z0-9]+","",name.lower())
