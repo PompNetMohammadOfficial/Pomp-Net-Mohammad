@@ -1433,6 +1433,41 @@ footer{font-size:9px!important;padding:14px 0!important}
  .bottom-nav a,.bottom-nav button{font-size:6.5px!important;padding:4px 3px!important}
 }
 </style>
+<style id="pomp-net-signature-finish-2026">
+/* POMP NET — editorial finish, frameless layout and moving signature rail */
+:root{--pomp-violet:#b45cff;--pomp-electric:#168cff;--pomp-ice:#54e6ff}
+.pomp-signal{display:flex;align-items:center;gap:12px;width:min(100%,760px);margin:18px auto 4px;padding:10px 0;border-top:1px solid rgba(84,230,255,.22);border-bottom:1px solid rgba(180,92,255,.22);overflow:hidden}
+.pomp-signal-window{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.pomp-signal-track{display:flex;align-items:center;gap:22px;width:max-content;white-space:nowrap;color:#c5d5e9;font:600 9px/1.5 system-ui,sans-serif;letter-spacing:.16em;animation:pompSignalFlow 34s linear infinite}
+.pomp-signal-track strong{color:var(--pomp-ice);font-weight:800;letter-spacing:.2em}
+.pomp-signal-track i{font-style:normal;color:var(--pomp-violet);font-size:12px}
+.pomp-signal:hover .pomp-signal-track,.pomp-signal:focus-within .pomp-signal-track{animation-play-state:paused}
+.pomp-signal-toggle{flex:0 0 auto;border:1px solid rgba(84,230,255,.28);border-radius:999px;background:transparent;color:#a9dff2;padding:5px 9px;font:600 9px system-ui;cursor:pointer}
+@keyframes pompSignalFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Remove decorative card frames while preserving content and layout */
+.card,.project,.channel-card,.support-card,.about-main,.about-side,.support-panel,.support-section .panel,.toolkit,.about-stat{
+ background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important
+}
+.card,.project,.channel-card,.support-card,.about-main,.about-side,.support-panel{border-radius:0!important}
+.card:hover,.project:hover,.channel-card:hover,.support-card:hover{transform:translateY(-2px)!important;box-shadow:none!important}
+.cards,.projects,.about-grid{gap:clamp(18px,2.4vw,30px)!important}
+.card,.project,.channel-card,.support-card{padding:clamp(10px,1.5vw,17px) 0!important}
+.card h3,.project h3,.channel-card h3,.support-card h3{font-size:clamp(12px,1.2vw,15px)!important;letter-spacing:-.02em}
+.card p,.project p,.channel-card p,.support-card p,.about-main p,.about-side p{font-size:clamp(10px,1vw,12px)!important;line-height:1.95!important}
+.section-head h2{font-size:clamp(20px,2.2vw,27px)!important;letter-spacing:-.04em}
+.section-head p{font-size:clamp(10px,1vw,12px)!important}
+.hero .meta,.hero-index{display:none!important}
+.hero-crest .pomp-emblem{filter:hue-rotate(205deg) saturate(1.35)!important}
+.hero-crest{filter:drop-shadow(0 0 16px rgba(22,140,255,.2)) drop-shadow(0 0 25px rgba(180,92,255,.16))}
+@media(max-width:600px){
+ .pomp-signal{gap:7px;margin-top:14px;padding:9px 0}
+ .pomp-signal-track{font-size:8px;gap:16px;animation-duration:29s}
+ .pomp-signal-toggle{font-size:8px;padding:5px 7px}
+ .cards,.projects,.about-grid{gap:15px!important}
+ .card,.project,.channel-card,.support-card{padding:9px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.pomp-signal-track{animation:none!important;transform:none!important}.pomp-signal-window{mask-image:none}}
+</style>
 </head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon" aria-label="POMP NET"><svg class="header-emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pompMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B45CFF"/><stop offset="52%" stop-color="#168CFF"/><stop offset="100%" stop-color="#54E6FF"/></linearGradient></defs><path d="M32 4 55 17v30L32 60 9 47V17Z" fill="none" stroke="url(#pompMarkGradient)" stroke-width="1.8"/><path d="M19 44V20l13 13 13-13v24" fill="none" stroke="url(#pompMarkGradient)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="20" r="3" fill="#54E6FF"/><circle cx="45" cy="20" r="3" fill="#9B4DFF"/><circle cx="32" cy="33" r="3" fill="#168CFF"/></svg></span><span>POMP NET<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
@@ -1444,8 +1479,15 @@ footer{font-size:9px!important;padding:14px 0!important}
 <h2>فراتر از اتصال؛ مهندسیِ تجربه‌های دیجیتال.</h2>
 <p>از زیرساخت شبکه و اتوماسیون تا ابزارهای دیجیتال؛ POMP NET ایده‌ها را با طراحی دقیق، مهندسی مستقل و تمرکز بر عملکرد واقعی به راهکار تبدیل می‌کند.</p>
 <div class="actions"><a class="btn primary" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">مشاهده پروژه‌ها <span>↗</span></a><a class="btn" href="#contact">ارتباط با ما</a></div>
-<div class="meta"><span>NETWORK INFRASTRUCTURE</span><span>TELEGRAM AUTOMATION</span><span>OPEN-SOURCE TOOLS</span></div>
-<div class="hero-index"><span>INDEPENDENT DIGITAL ENGINEERING</span><span>POMP NET <i>✦</i></span></div>
+<div class="pomp-signal" aria-label="حوزه‌های فعالیت POMP NET">
+  <div class="pomp-signal-window">
+    <div class="pomp-signal-track">
+      <span>NETWORK INFRASTRUCTURE</span><i>✦</i><span>TELEGRAM AUTOMATION</span><i>✦</i><span>OPEN-SOURCE TOOLS</span><i>✦</i><span>INDEPENDENT DIGITAL ENGINEERING</span><i>✦</i><strong>POMP NET</strong><i>✦</i><span>CAPABILITIES</span><i>✦</i>
+      <span aria-hidden="true">NETWORK INFRASTRUCTURE</span><i aria-hidden="true">✦</i><span aria-hidden="true">TELEGRAM AUTOMATION</span><i aria-hidden="true">✦</i><span aria-hidden="true">OPEN-SOURCE TOOLS</span><i aria-hidden="true">✦</i><span aria-hidden="true">INDEPENDENT DIGITAL ENGINEERING</span><i aria-hidden="true">✦</i><strong aria-hidden="true">POMP NET</strong><i aria-hidden="true">✦</i><span aria-hidden="true">CAPABILITIES</span><i aria-hidden="true">✦</i>
+    </div>
+  </div>
+  <button class="pomp-signal-toggle" type="button" aria-label="توقف حرکت نوشته‌ها" onclick="const t=this.parentElement.querySelector('.pomp-signal-track');const paused=t.style.animationPlayState==='paused';t.style.animationPlayState=paused?'running':'paused';this.textContent=paused?'توقف':'ادامه';this.setAttribute('aria-label',paused?'توقف حرکت نوشته‌ها':'ادامه حرکت نوشته‌ها')">توقف</button>
+</div>
 </div></section>
 <div class="wave-divider"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 50 C180 12 280 76 470 48 S790 20 1000 48 S1130 50 1200 35" fill="none" stroke="#8bcfff" stroke-opacity=".48" stroke-width="1"/><path d="M0 54 C180 20 290 80 480 51 S790 25 1000 50 S1130 54 1200 40" fill="none" stroke="#e9c879" stroke-opacity=".4" stroke-width="1"/></svg></div>
 
