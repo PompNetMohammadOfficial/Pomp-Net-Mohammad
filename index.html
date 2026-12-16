@@ -1513,6 +1513,61 @@ footer{font-size:9px!important;padding:14px 0!important}
  #projects .toolkit{padding:14px 0!important}
 }
 </style>
+<style id="pomp-net-capabilities-editorial-v4">
+/* Capabilities — open, editorial service index */
+#capabilities .section-head{margin-bottom:clamp(22px,3vw,36px)!important}
+#capabilities .section-head h2,#projects .section-head h2{
+ font-size:clamp(24px,3.2vw,38px)!important;line-height:1.35!important;
+ letter-spacing:-.055em!important;font-weight:800!important
+}
+#capabilities .section-head p,#projects .section-head p{
+ max-width:650px!important;color:#9eacc0!important;font-size:11px!important;line-height:2!important
+}
+#capabilities .cards{
+ display:grid!important;grid-template-columns:1fr!important;gap:0!important;
+ margin:0!important;padding:0!important;border:0!important;background:transparent!important
+}
+#capabilities .card{
+ position:relative!important;display:grid!important;
+ grid-template-columns:48px minmax(150px,.8fr) minmax(0,1.7fr)!important;
+ align-items:center!important;column-gap:clamp(14px,2.5vw,30px)!important;
+ padding:22px 4px!important;margin:0!important;min-width:0!important;
+ border:0!important;border-top:1px solid rgba(151,177,207,.2)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ outline:0!important;transform:none!important
+}
+#capabilities .card:last-child{border-bottom:1px solid rgba(151,177,207,.2)!important}
+#capabilities .card:hover{background:linear-gradient(90deg,rgba(84,230,255,.035),rgba(180,92,255,.045))!important;box-shadow:none!important;transform:translateX(-3px)!important}
+#capabilities .card:before{
+ content:"0" counter(pompCapability);counter-increment:pompCapability;
+ grid-column:1;grid-row:1/3;align-self:start;padding-top:5px;
+ color:#8d5cff;font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.12em
+}
+#capabilities .cards{counter-reset:pompCapability}
+#capabilities .card .icon{
+ grid-column:1;grid-row:1/3;width:32px!important;height:32px!important;
+ margin:0!important;opacity:.72;justify-self:end;align-self:center
+}
+#capabilities .card .icon svg{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important}
+#capabilities .card h3{
+ grid-column:2;grid-row:1/3;margin:0!important;color:#edf4ff!important;
+ font-size:clamp(14px,1.6vw,19px)!important;line-height:1.6!important;
+ font-weight:750!important;letter-spacing:-.035em!important
+}
+#capabilities .card p{
+ grid-column:3;grid-row:1/3;margin:0!important;max-width:620px!important;
+ color:#9eacc0!important;font-size:11px!important;line-height:2!important
+}
+@media(max-width:640px){
+ #capabilities .card{grid-template-columns:28px minmax(0,1fr)!important;column-gap:11px!important;padding:17px 2px!important}
+ #capabilities .card:before{grid-column:1;grid-row:1/3;font-size:9px;padding-top:2px}
+ #capabilities .card .icon{display:none!important}
+ #capabilities .card h3{grid-column:2;grid-row:1;font-size:15px!important}
+ #capabilities .card p{grid-column:2;grid-row:2;margin-top:4px!important;font-size:10px!important;line-height:1.95!important}
+ #capabilities .section-head{margin-bottom:18px!important}
+ #capabilities .section-head h2,#projects .section-head h2{font-size:24px!important}
+}
+</style>
 </head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon" aria-label="POMP NET"><svg class="header-emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pompMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B45CFF"/><stop offset="52%" stop-color="#168CFF"/><stop offset="100%" stop-color="#54E6FF"/></linearGradient></defs><path d="M32 4 55 17v30L32 60 9 47V17Z" fill="none" stroke="url(#pompMarkGradient)" stroke-width="1.8"/><path d="M19 44V20l13 13 13-13v24" fill="none" stroke="url(#pompMarkGradient)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="20" r="3" fill="#54E6FF"/><circle cx="45" cy="20" r="3" fill="#9B4DFF"/><circle cx="32" cy="33" r="3" fill="#168CFF"/></svg></span><span>POMP NET<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
