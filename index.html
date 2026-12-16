@@ -1568,6 +1568,31 @@ footer{font-size:9px!important;padding:14px 0!important}
  #capabilities .section-head h2,#projects .section-head h2{font-size:24px!important}
 }
 </style>
+
+<style id="pomp-net-capabilities-studio-v5">
+/* Distinctive studio-style capabilities layout: open columns, strong typography, no cards */
+#capabilities{position:relative;overflow:hidden;padding-top:clamp(64px,9vw,118px);padding-bottom:clamp(68px,9vw,120px)}
+#capabilities .wrap{position:relative}
+#capabilities .section-head{max-width:760px;margin:0 0 clamp(34px,5vw,62px);text-align:right}
+#capabilities .section-head .kicker{display:inline-flex;align-items:center;gap:12px;color:#75dfff;letter-spacing:.24em;font-size:11px;font-weight:800}
+#capabilities .section-head .kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,#a64dff,#4adfff);box-shadow:0 0 12px #4adfff88}
+#capabilities .section-head h2{font-size:clamp(32px,5vw,56px);line-height:1.2;letter-spacing:-.045em;margin:15px 0 12px}
+#capabilities .section-head p{max-width:570px;color:var(--muted);font-size:clamp(14px,1.5vw,17px);line-height:2}
+#capabilities .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(133,190,255,.25);border-bottom:1px solid rgba(133,190,255,.18);background:transparent}
+#capabilities .card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:290px;padding:27px clamp(18px,2.6vw,36px) 30px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:right;isolation:isolate}
+#capabilities .card+.card{border-right:1px solid rgba(133,190,255,.2)!important}
+#capabilities .card:before{content:attr(data-index);display:block;color:rgba(127,190,255,.23);font-size:clamp(42px,5vw,66px);font-weight:800;line-height:1;letter-spacing:-.08em;margin-bottom:26px;font-variant-numeric:tabular-nums}
+#capabilities .card:nth-child(1):before{content:"01"}#capabilities .card:nth-child(2):before{content:"02"}#capabilities .card:nth-child(3):before{content:"03"}
+#capabilities .card .icon{width:58px;height:44px;display:flex;align-items:center;justify-content:flex-start;margin:0 0 22px;background:transparent!important;border:0!important;box-shadow:none!important;opacity:.95}
+#capabilities .card .icon svg{width:58px;height:42px;overflow:visible}
+#capabilities .card h3{font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.5;margin:0 0 10px;color:var(--text);letter-spacing:-.025em}
+#capabilities .card p{max-width:340px;margin:0;color:var(--muted);font-size:14px;line-height:2.05}
+#capabilities .card:after{content:"";position:absolute;top:-1px;right:0;width:54px;height:2px;background:linear-gradient(90deg,#9e4cff,#51dfff);opacity:.9;box-shadow:0 0 16px #4acfff66}
+#capabilities .card:hover{transform:translateY(-4px);background:transparent!important}
+#capabilities .card:hover:before{color:rgba(100,204,255,.48)}
+@media(max-width:760px){#capabilities .section-head{margin-bottom:28px}#capabilities .cards{grid-template-columns:1fr;border-bottom:0}#capabilities .card{min-height:0;padding:24px 4px 27px 8px;display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:17px;align-items:start;border-bottom:1px solid rgba(133,190,255,.2)!important}#capabilities .card+.card{border-right:0!important}#capabilities .card:before{grid-column:1;grid-row:1/4;font-size:34px;margin:2px 0 0}#capabilities .card .icon{grid-column:2;grid-row:1;width:48px;height:34px;margin:0 0 9px}#capabilities .card .icon svg{width:48px;height:34px}#capabilities .card h3{grid-column:2;grid-row:2;font-size:19px;margin-bottom:5px}#capabilities .card p{grid-column:2;grid-row:3;font-size:13px;line-height:1.95}#capabilities .card:after{right:0;width:32px}}
+@media(prefers-reduced-motion:reduce){#capabilities .card{transition:none!important}}
+</style>
 </head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon" aria-label="POMP NET"><svg class="header-emblem" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pompMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B45CFF"/><stop offset="52%" stop-color="#168CFF"/><stop offset="100%" stop-color="#54E6FF"/></linearGradient></defs><path d="M32 4 55 17v30L32 60 9 47V17Z" fill="none" stroke="url(#pompMarkGradient)" stroke-width="1.8"/><path d="M19 44V20l13 13 13-13v24" fill="none" stroke="url(#pompMarkGradient)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="20" r="3" fill="#54E6FF"/><circle cx="45" cy="20" r="3" fill="#9B4DFF"/><circle cx="32" cy="33" r="3" fill="#168CFF"/></svg></span><span>POMP NET<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
