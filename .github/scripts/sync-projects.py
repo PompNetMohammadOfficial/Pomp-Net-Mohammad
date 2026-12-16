@@ -149,15 +149,15 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
         page = re.sub(r"<style>.*?</style>", "<style>\\n" + signature_css + "\\n</style>", page, count=1, flags=re.S)
         page = page.replace("<body><main>", '<body><main class="signature-shell">')
         page = page.replace(
-            '<h1>POMP NET MOHAMMAD</h1>\\n<p class="description">',
+            '<h1>POMP NET MOHAMMAD</h1>\n<p class="description">',
             '<section class="hero"><div class="hero-copy"><div class="hero-kicker">NETWORK SYSTEMS · DIGITAL ENGINEERING</div>\\n<h1>POMP NET MOHAMMAD</h1>\\n<p class="description">'
         )
         page = page.replace(
-            '</p>\\n<h2>درباره این مخزن</h2>',
+            '</p>\n<h2>درباره این مخزن</h2>',
             '</p></div><div class="hero-mark" aria-hidden="true"><span>PN</span></div></section>\\n<div class="section-label">01 / PROJECT OVERVIEW</div>\\n<h2>درباره این مخزن</h2>'
         )
-        page = page.replace('<div class="meta">', '<div class="section-label">02 / REPOSITORY METRICS</div>\\n<div class="meta">')
-        page = page.replace('<div class="actions">', '<div class="section-label">03 / SOURCE ACCESS</div>\\n<div class="actions">')
+        page = page.replace('<div class="meta">', '<div class="section-label">02 / REPOSITORY METRICS</div>\n<div class="meta">')
+        page = page.replace('<div class="actions">', '<div class="section-label">03 / SOURCE ACCESS</div>\n<div class="actions">')
 
     path = ROOT / "projects" / slug / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
