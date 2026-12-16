@@ -34,4 +34,5 @@ jobs:
           else
             git commit -m "Auto-sync individual GitHub project pages"
             git push
+            gh workflow run deploy-pages.yml --ref main
           fi
