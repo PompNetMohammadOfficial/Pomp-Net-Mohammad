@@ -166,16 +166,7 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 <h2>{'درباره پروفایل رسمی مجموعه' if is_profile else 'درباره این مخزن'}</h2>
 <p>{about_text}</p>
 {('<div class="tags" aria-label="موضوعات مخزن">'+topics_html+'</div>') if topics_html else ''}
-<div class="meta">
-<div class="item"><b>زبان اصلی ثبت‌شده</b><span>{language}</span></div>
-<div class="item"><b>شاخه پیش‌فرض</b><span>{default_branch}</span></div>
-<div class="item"><b>ستاره‌های GitHub</b><span>{stars}</span></div>
-<div class="item"><b>Forkها</b><span>{forks}</span></div>
-<div class="item"><b>مسائل باز</b><span>{open_issues}</span></div>
-<div class="item"><b>مجوز</b><span>{license_name}</span></div>
-<div class="item"><b>تاریخ ایجاد مخزن</b><span>{created}</span></div>
-<div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>{updated}</span></div>
-</div>
+{metrics_html}
 <div class="actions">
 <a class="btn" href="{repo_url}" target="_blank" rel="noopener noreferrer">{access_label}</a>
 <a class="btn secondary" href="/projects/">بازگشت به نمایشگاه پروژه‌ها</a>
