@@ -89,7 +89,16 @@ for repo in repos:
         address_label = "نشانی اصلی پروفایل GitHub:"
         address_link_label = "مشاهده پروفایل رسمی در GitHub ↗"
     else:
-        metrics_html = f"""{metrics_html}"""
+        metrics_html = f"""<div class="meta">
+<div class="item"><b>زبان اصلی ثبت‌شده</b><span>{language}</span></div>
+<div class="item"><b>شاخه پیش‌فرض</b><span>{default_branch}</span></div>
+<div class="item"><b>ستاره‌های GitHub</b><span>{stars}</span></div>
+<div class="item"><b>Forkها</b><span>{forks}</span></div>
+<div class="item"><b>مسائل باز</b><span>{open_issues}</span></div>
+<div class="item"><b>مجوز</b><span>{license_name}</span></div>
+<div class="item"><b>تاریخ ایجاد مخزن</b><span>{created}</span></div>
+<div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>{updated}</span></div>
+</div>"""
         about_text = "این صفحه، معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست."
         access_label = "ورود به مخزن اصلی همین پروژه در GitHub ↗"
         address_label = "نشانی اصلی مخزن:"
