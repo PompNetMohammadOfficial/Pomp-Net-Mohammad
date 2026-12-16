@@ -48,9 +48,9 @@ for repo in repos:
     page_url = f"{BASE}/projects/{slug}/"
     repo_url = repo["html_url"]
     name = esc(repo["name"])
-    title = f'{repo["name"]} | مخزن اصلی و صفحه پروژه در POMP NET MOHAMMAD'
     description_raw = (repo.get("description") or
-        f'صفحه معرفی پروژه {repo["name"]} در مجموعه POMP NET MOHAMMAD؛ شامل مشخصات مخزن و دسترسی مستقیم به کد منبع اصلی در GitHub.')
+        'معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD؛ همراه با دسترسی مستقیم به مخزن اصلی و اطلاعات فنی.')
+    title = f'POMP NET MOHAMMAD | {description_raw[:90]}'
     description_raw = description_raw.strip()[:300]
     description = esc(description_raw)
     language = esc(repo.get("language") or "در اطلاعات مخزن مشخص نشده")
@@ -68,7 +68,7 @@ for repo in repos:
     structured = {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
-        "name": repo["name"],
+        "name": "POMP NET MOHAMMAD",
         "description": description_raw,
         "codeRepository": repo_url,
         "programmingLanguage": repo.get("language"),
@@ -109,11 +109,11 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 </head>
 <body><main>
 <div class="brand">POMP NET MOHAMMAD · OFFICIAL PROJECT DIRECTORY</div>
-<div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← {name}</div>
-<h1>{name}</h1>
+<div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← پروژه‌های رسمی</div>
+<h1>POMP NET MOHAMMAD</h1>
 <p class="description">{description}</p>
 <h2>درباره این مخزن</h2>
-<p>این صفحه، معرفی مستقل مخزن «{name}» در فهرست پروژه‌های عمومی حساب رسمی POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست.</p>
+<p>این صفحه، معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست.</p>
 {('<div class="tags" aria-label="موضوعات مخزن">'+topics_html+'</div>') if topics_html else ''}
 <div class="meta">
 <div class="item"><b>زبان اصلی ثبت‌شده</b><span>{language}</span></div>
@@ -129,7 +129,7 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 <a class="btn" href="{repo_url}" target="_blank" rel="noopener noreferrer">ورود به مخزن اصلی همین پروژه در GitHub ↗</a>
 <a class="btn secondary" href="/projects/">بازگشت به نمایشگاه پروژه‌ها</a>
 </div>
-<p><small>نشانی اصلی مخزن: <a href="{repo_url}" target="_blank" rel="noopener noreferrer">{esc(repo["full_name"])}</a></small></p>
+<p><small>نشانی اصلی مخزن: <a href="{repo_url}" target="_blank" rel="noopener noreferrer">مشاهده مخزن اصلی در GitHub ↗</a></small></p>
 <footer>© POMP NET MOHAMMAD · اطلاعات فنی و آمار بالا از داده‌های عمومی مخزن GitHub در زمان همگام‌سازی استخراج شده‌اند. آخرین همگام‌سازی: {datetime.now(timezone.utc).date().isoformat()}.</footer>
 </main></body></html>'''
     path = ROOT / "projects" / slug / "index.html"
