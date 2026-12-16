@@ -246,6 +246,42 @@ footer{border-color:rgba(103,146,255,.2)!important;background:rgba(5,5,18,.55)!i
 @media(max-width:760px){body{background-attachment:scroll}.hero{padding-top:50px;padding-bottom:40px}.visual{min-height:280px}.project{border-radius:19px}.archive-callout{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.visual:before,.visual:after,.brandmark:after{animation:none!important}}
 
+
+/* NEON AURORA — premium project archive */
+:root{--pn-bg:#050510;--pn-blue:#39bfff;--pn-violet:#a66bff;--pn-pink:#ff4fc8;--pn-cyan:#63edff}
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 15%,rgba(28,137,255,.17),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(235,55,190,.14),transparent 33%),radial-gradient(ellipse at 54% 94%,rgba(116,60,255,.13),transparent 42%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:radial-gradient(rgba(180,198,255,.42) .65px,transparent .65px);background-size:27px 27px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{backdrop-filter:blur(22px) saturate(145%)!important}
+.brandmark{position:relative;isolation:isolate;overflow:hidden}
+.brandmark:before{content:"";position:absolute;inset:-60%;z-index:-1;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.5) 50%,transparent 62%);transform:translateX(-65%);animation:pnShine 6s ease-in-out infinite}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(91,157,255,.17);border-radius:30px;padding:clamp(22px,4vw,48px);background:linear-gradient(125deg,rgba(11,17,42,.78),rgba(8,8,25,.55) 52%,rgba(37,10,43,.42));box-shadow:0 30px 100px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.08)}
+.hero:before{content:"";position:absolute;inset:-35% -15%;pointer-events:none;background:radial-gradient(ellipse at 16% 42%,rgba(0,150,255,.18),transparent 34%),radial-gradient(ellipse at 88% 30%,rgba(255,52,194,.14),transparent 33%);filter:blur(18px)}
+.hero-copy,.visual{position:relative;z-index:1}
+.hero h1{letter-spacing:-.045em;text-wrap:balance}
+.hero .lead{max-width:64ch;color:#d0d3ec}
+.visual{min-height:360px;isolation:isolate;overflow:hidden}
+.visual:before{animation:pnOrbit 25s linear infinite}
+.visual:after{animation:pnOrbit 37s linear infinite reverse}
+.core{position:relative;z-index:2;transform:translateZ(0);font-size:clamp(46px,7vw,72px);letter-spacing:-.08em}
+.core:before{content:"";position:absolute;inset:-20px;border-radius:34px;border:1px solid rgba(98,205,255,.48);box-shadow:0 0 45px rgba(74,157,255,.24),inset 0 0 30px rgba(255,91,203,.12);transform:rotate(45deg);z-index:-1}
+.orbit-label{backdrop-filter:blur(14px)}
+.collection-rail{border-radius:16px;backdrop-filter:blur(18px)}
+.project{position:relative;isolation:isolate;overflow:hidden;min-height:245px;border-radius:23px;backdrop-filter:blur(18px);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.project:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(130deg,rgba(70,161,255,.08),transparent 42%,rgba(255,72,202,.07))}
+.project:hover{transform:translateY(-8px) scale(1.012)!important}
+.project-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:25px}
+.project h3{font-size:clamp(18px,2vw,22px);line-height:1.65}
+.project p{line-height:2}
+.project-bottom{margin-top:auto}
+.manifesto{position:relative;overflow:hidden;border-radius:26px}
+.manifesto:after{content:"";position:absolute;inset:auto -10% -70% 40%;height:180%;background:radial-gradient(ellipse,rgba(135,77,255,.17),transparent 64%);pointer-events:none}
+.manifesto-mark{filter:drop-shadow(0 0 28px rgba(255,75,202,.32))}
+@keyframes pnOrbit{to{transform:rotate(360deg)}}
+@keyframes pnShine{0%,70%,100%{transform:translateX(-65%)}85%{transform:translateX(65%)}}
+@media(max-width:760px){.hero{border-radius:22px;padding:22px 17px}.visual{min-height:275px}.project{min-height:220px;border-radius:19px}.project:hover{transform:translateY(-3px)!important}}
+@media(prefers-reduced-motion:reduce){.visual:before,.visual:after,.brandmark:before{animation:none!important}.project{transition:none!important}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pompnet.paroond.ir/#organization","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت","پمپ نت محمد"],"url":"https://pompnet.paroond.ir/","sameAs":["https://github.com/PompNetMohammadOfficial","https://t.me/pompnet","https://www.instagram.com/mohammad_panel_pomp_net/","https://www.youtube.com/@pompnetmohammad_m"]},{"@type":"WebPage","@id":"https://pompnet.paroond.ir/projects/#webpage","url":"https://pompnet.paroond.ir/projects/","name":"پروژه‌های POMP NET MOHAMMAD","description":"نمایشگاه رسمی پروژه‌های POMP NET MOHAMMAD؛ معرفی پروژه‌های نرم‌افزاری، ابزارهای تلگرام، اپلیکیشن اندروید، پنل‌های مدیریتی و زیرساخت وب.","inLanguage":"fa-IR","isPartOf":{"@id":"https://pompnet.paroond.ir/#website"},"about":{"@id":"https://pompnet.paroond.ir/#organization"}},{"@type":"WebSite","@id":"https://pompnet.paroond.ir/#website","url":"https://pompnet.paroond.ir/","name":"POMP NET MOHAMMAD","alternateName":["POMP NET","پمپ نت محمد"]}]}
