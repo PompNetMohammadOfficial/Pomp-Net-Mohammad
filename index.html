@@ -1573,4 +1573,54 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 const sections=[...document.querySelectorAll('main section[id]')],nav=[...document.querySelectorAll('.bottom-nav a:not(.lang)')];
 const activeObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(s=>activeObserver.observe(s));
-</script><div class="noise"></div></body></html>
+</script><div class="noise"></div>
+<style id="pomp-net-requested-visual-fix">
+/* Unboxed editorial layout: preserve every section and its content */
+.card,.project,.channel-card,.support-card,
+.capability-card,.support-panel{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.card::before,.card::after,.project::before,.project::after,
+.channel-card::before,.channel-card::after,
+.support-card::before,.support-card::after{
+  display:none!important;
+  content:none!important;
+}
+.card,.project,.channel-card,.support-card{
+  border-radius:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.projects,.cards{
+  gap:clamp(18px,3vw,34px)!important;
+}
+.project{
+  border-bottom:1px solid rgba(84,230,255,.22)!important;
+  padding-bottom:16px!important;
+}
+.card{
+  border-bottom:1px solid rgba(84,230,255,.18)!important;
+  padding-bottom:15px!important;
+}
+.section-head{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.hero-crest .pomp-emblem path:first-child{stroke:#54E6FF!important}
+.hero-crest .pomp-emblem path:nth-of-type(2){stroke:#B45CFF!important}
+.hero-crest .pomp-emblem circle:nth-of-type(1){fill:#54E6FF!important}
+.hero-crest .pomp-emblem circle:nth-of-type(2){fill:#168CFF!important}
+.hero-crest .pomp-emblem circle:nth-of-type(3){fill:#B45CFF!important}
+.hero-crest .crest-core{
+  border-color:rgba(84,230,255,.45)!important;
+  box-shadow:0 0 34px rgba(22,140,255,.22),0 0 70px rgba(180,92,255,.14)!important;
+}
+.logo-icon .header-emblem{filter:drop-shadow(0 0 5px rgba(84,230,255,.5)) drop-shadow(0 0 10px rgba(180,92,255,.28))!important}
+.hero-crest .crest-spark{background:#54E6FF!important;box-shadow:0 0 14px #54E6FF!important}
+</style>
+
+</body></html>
