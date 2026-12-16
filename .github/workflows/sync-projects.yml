@@ -11,7 +11,8 @@ on:
       - main
 permissions:
   contents: write
-  actions: write
+  pages: write
+  id-token: write
 concurrency:
   group: project-page-sync
   cancel-in-progress: false
@@ -37,5 +38,14 @@ jobs:
           else
             git commit -m "Auto-sync individual GitHub project pages"
             git push
-            gh workflow run deploy-pages.yml --ref main
+
           fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload complete website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy updated website
+        id: deployment
+        uses: actions/deploy-pages@v4
