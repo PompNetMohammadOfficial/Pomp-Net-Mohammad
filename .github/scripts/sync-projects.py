@@ -226,11 +226,12 @@ if directory.exists():
     for repo in repos:
         slug = repo_slugs[repo["id"]]
         name = esc(public_name(repo))
+        source_url = "https://github.com/PompNetMohammadOfficial" if repo.get("name") == "PompNetMohammadOfficial" else repo["html_url"]
         cards.append(
             f'<article class="project-entry"><h3><a href="/projects/{slug}/">{name}</a></h3>'
             f'<p>{esc(public_description(repo))}</p>'
             f'<a href="/projects/{slug}/">صفحه اختصاصی پروژه ↗</a> · '
-            f'<a href="{esc(repo["html_url"])}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></article>'
+            f'<a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">پروفایل رسمی GitHub ↗</a></article>' if repo.get("name") == "PompNetMohammadOfficial" else f'<a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></article>'
         )
     block = ('<!-- POMP_PROJECT_LINKS_START -->'
         '<section id="all-repositories" class="projects"><div class="wrap">'
