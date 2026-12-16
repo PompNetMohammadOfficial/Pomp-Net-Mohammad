@@ -1937,4 +1937,62 @@ button:hover,.button:hover,.btn:hover,.head-cta:hover{border-color:#9b4dff!impor
 footer,.muted,.section-head p{color:#aab7cc!important}
 </style>
 
+<style id="pomp-net-all-screen-fit-v9">
+/* Responsive fit for phone, tablet and desktop: no clipped content or horizontal page overflow */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:76px}
+body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip;overflow-wrap:anywhere}
+img,svg,video,canvas,iframe{max-width:100%;height:auto}
+.wrap,.container,.section,.section-inner{min-width:0;max-width:100%}
+section{min-width:0;scroll-margin-top:76px}
+.section-head,.section-head p,.card,.project,.channel-card,.support-card,.about-main,.about-side{min-width:0;max-width:100%}
+.section-head p,.card p,.project p,.channel-card p,.support-card p,.about-main p,.about-side p{overflow-wrap:anywhere;word-break:normal}
+#capabilities .cards{width:100%;min-width:0}
+#capabilities .card{min-width:0}
+#capabilities .card h3,#capabilities .card p{min-width:0;overflow-wrap:anywhere}
+#projects .projects{width:100%;min-width:0}
+#projects .project{min-width:0;max-width:100%}
+footer{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1100px){
+ .wrap{width:min(1160px,calc(100% - 64px))!important}
+ #capabilities .card{grid-template-columns:30px 38px minmax(170px,.85fr) minmax(0,1.65fr)!important;column-gap:24px!important;padding:21px 5px!important}
+ #capabilities .card h3{font-size:17px!important}
+ #capabilities .card p{font-size:12px!important;line-height:1.95!important}
+}
+@media(min-width:641px) and (max-width:1099px){
+ .wrap{width:calc(100% - 40px)!important}
+ #capabilities .card{grid-template-columns:25px 30px minmax(125px,.9fr) minmax(0,1.3fr)!important;column-gap:13px!important;padding:16px 2px!important}
+ #capabilities .card h3{font-size:14px!important}
+ #capabilities .card p{font-size:10px!important;line-height:1.8!important}
+}
+@media(max-width:640px){
+ html,body{overflow-x:hidden!important}
+ .wrap{width:calc(100% - 28px)!important;margin-inline:auto!important}
+ section{width:100%;padding-inline:0!important}
+ .section-head{width:100%;max-width:100%;margin-inline:0!important}
+ .section-head h2{max-width:100%;font-size:clamp(20px,5.8vw,25px)!important}
+ .section-head p{font-size:10px!important;line-height:1.9!important}
+ #capabilities .card{width:100%;grid-template-columns:22px 26px minmax(0,1fr)!important;column-gap:8px!important;padding:14px 0!important}
+ #capabilities .card h3{font-size:12px!important;line-height:1.7!important}
+ #capabilities .card p{font-size:10px!important;line-height:1.9!important}
+ #projects .project{width:100%;grid-template-columns:minmax(0,1fr)!important}
+ .projects,.cards{min-width:0!important}
+ .tags{display:flex;flex-wrap:wrap;gap:5px!important}
+ .tags span,.tag,.chip{max-width:100%;white-space:normal!important;overflow-wrap:anywhere}
+ .hero,.hero-inner,.hero-content{min-width:0;max-width:100%}
+ .hero-crest{max-width:100%;overflow:visible}
+ footer .wrap{width:calc(100% - 28px)!important}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 22px)!important}
+ header .links{gap:9px!important}
+ .section-head h2{font-size:19px!important}
+ #capabilities .card{grid-template-columns:19px 23px minmax(0,1fr)!important;column-gap:7px!important}
+ #capabilities .card h3{font-size:11px!important}
+ #capabilities .card p{font-size:9.5px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
 </body></html>
