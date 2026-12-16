@@ -1002,3 +1002,67 @@ header{height:68px}
 }
 @media(prefers-reduced-motion:reduce){.card,.project,.channel-card,.support-card{transition:none!important}}
 </style>
+<style id="pomp-net-projects-open-editorial">
+/* PROJECTS — open editorial masthead; intentionally no card, panel or pill */
+#projects .section-head{
+ max-width:900px!important;width:100%;margin:0 auto 34px!important;
+ padding:0 0 23px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ position:relative;overflow:visible!important;
+ display:block!important;text-align:right!important
+}
+#projects .section-head:before{
+ content:"P / 01     —     THE WORK INDEX";
+ display:block;position:static!important;width:auto!important;height:auto!important;
+ margin:0 0 13px!important;padding:0!important;
+ background:none!important;border:0!important;border-radius:0!important;
+ color:#a9d8ee!important;font:500 9px "DM Mono",monospace!important;
+ letter-spacing:.22em;direction:ltr;text-align:left!important;opacity:.9
+}
+#projects .section-head .kicker{
+ display:inline!important;padding:0!important;margin:0 0 8px!important;
+ border:0!important;border-radius:0!important;background:none!important;
+ box-shadow:none!important;color:#e5c58b!important;
+ font:500 9px "DM Mono",monospace!important;letter-spacing:.24em!important
+}
+#projects .section-head .kicker:before{content:none!important}
+#projects .section-head .kicker:after{
+ content:"";display:inline-block;width:28px;height:1px;
+ margin:0 10px 3px 0;background:linear-gradient(90deg,#e5c58b,#a9d8ee)
+}
+#projects .section-head h2{
+ display:block!important;max-width:760px;margin:5px 0 8px!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;
+ color:#f5f0e5!important;-webkit-text-fill-color:initial!important;
+ font-size:clamp(34px,5vw,58px)!important;font-weight:900!important;
+ letter-spacing:-.055em!important;line-height:1.35!important;
+ text-shadow:0 8px 35px #0008
+}
+#projects .section-head h2:after{
+ content:".";color:#e5c58b
+}
+#projects .section-head p{
+ display:block!important;max-width:610px;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:none!important;
+ box-shadow:none!important;color:#aeb8c2!important;
+ font-size:13px!important;line-height:2!important
+}
+#projects .section-head:after{
+ content:"";position:absolute;inset:auto 0 0 auto;width:min(100%,360px);height:1px;
+ margin:0!important;background:linear-gradient(270deg,#e5c58b9c,#a9d8ee38,transparent);
+ box-shadow:0 0 14px #e5c58b18;opacity:1!important
+}
+#projects .projects{margin-top:0!important}
+#projects .project{border-radius:13px!important}
+@media(max-width:760px){
+ #projects .section-head{margin-bottom:22px!important;padding-bottom:17px!important}
+ #projects .section-head:before{font-size:8px!important;letter-spacing:.16em!important;margin-bottom:10px!important}
+ #projects .section-head .kicker{font-size:8px!important;letter-spacing:.18em!important}
+ #projects .section-head h2{font-size:clamp(31px,9vw,43px)!important;line-height:1.45!important;margin:5px 0 7px!important}
+ #projects .section-head p{font-size:11px!important;line-height:1.95!important;max-width:100%!important}
+ #projects .section-head:after{width:72%!important}
+}
+body.english #projects .section-head{text-align:left!important}
+body.english #projects .section-head:after{inset-inline-start:0;inset-inline-end:auto;background:linear-gradient(90deg,#e5c58b9c,#a9d8ee38,transparent)}
+</style>
