@@ -440,7 +440,75 @@ h1{font-size:clamp(46px,8.7vw,91px);letter-spacing:-.075em;margin:23px 0 18px}
  .hero p{font-size:13px;line-height:2.15}
 }
 
-</style></head>
+</style>
+<style id="pomp-net-atelier-redesign">
+/* POMP NET — ATELIER / original visual refresh */
+:root{--bg:#07090d;--panel:#10151d;--panel2:#0b1017;--white:#f4f3ef;--muted:#a9b2bf;--gold:#d8b77e;--blue:#b9d8e8;--line:#27313d}
+html{scroll-padding-top:100px}
+body{background:#07090d}
+body:before{background:radial-gradient(ellipse at 50% 12%,#b5d8ed12,transparent 34%),radial-gradient(ellipse at 86% 44%,#d8b77e0b,transparent 30%),linear-gradient(180deg,#090d13 0%,#07090d 52%,#090b0f 100%)}
+header{height:82px;background:#080b10eF;border-bottom:1px solid #d8b77e24}
+.logo{gap:14px}.logo-icon{width:43px;height:43px;border-radius:13px;border-color:#d8b77e9c;background:linear-gradient(145deg,#202a36,#0b1017);box-shadow:0 0 0 4px #d8b77e0a,0 8px 26px #0008}
+.links{gap:25px;font-size:12px}.links a{transition:color .2s}
+.hero{min-height:850px;padding:105px 0 125px;background-image:linear-gradient(#b9d8e807 1px,transparent 1px),linear-gradient(90deg,#b9d8e807 1px,transparent 1px);background-size:58px 58px;background-position:center center}
+.hero:after{width:118%;height:380px;border-top-color:#b9d8e82c;bottom:-190px}
+.hero:before{width:118%;height:380px;border-bottom-color:#d8b77e45;top:-190px}
+.hero-crest{width:138px;height:138px;margin-bottom:32px;border-color:#d8b77e85;background:radial-gradient(circle at 34% 25%,#34465a 0%,#111b29 44%,#080b11 76%);box-shadow:0 0 0 9px #d8b77e0a,0 0 70px #9dcce51c,inset 0 0 30px #fff1}
+.crest-core{width:79px;height:79px;border-radius:25px;border-color:#d8b77e;background:linear-gradient(145deg,#263343,#0a1018);font-size:0}
+.crest-core:after{content:"P";font:900 48px "DM Mono";color:#e4c995;text-shadow:0 0 22px #d8b77e70}
+.hero-crest:before{border-color:#b9d8e866;inset:-16px}.hero-crest:after{border-color:#d8b77e65;inset:-25px}
+.pill{border-color:#526071;background:#0b1119d9;color:#dce4e9;padding:12px 19px}
+.dot{background:#b9d8e8;box-shadow:0 0 15px #b9d8e8}
+h1{font-size:clamp(58px,11vw,116px);letter-spacing:-.085em;text-shadow:0 18px 55px #000}
+.h-gold{color:#e0c18c}.h-blue{color:#c6d9e3}
+.hero h2{max-width:760px;font-size:clamp(21px,3vw,30px);line-height:1.85}
+.hero p{max-width:700px;color:#b8c2cc}
+.btn{border-radius:11px;padding:15px 25px;border-color:#354252;background:linear-gradient(145deg,#151e29,#0b1119)}
+.btn.primary{background:linear-gradient(115deg,#ead4a6,#c39a61);border-color:#f0d9a8;color:#17130d;box-shadow:0 12px 35px #c39a6125}
+.btn:hover{border-color:#c5dce8;box-shadow:0 15px 36px #9bcce51a}
+.meta{color:#9eabb9}.meta span:before{background:#d8b77e}
+.section{padding:112px 0;border-bottom:1px solid #b9d8e810}
+.kicker{color:#d8b77e}.section h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.04em}
+.section-head{position:relative;padding-right:20px}.section-head:before{content:"";position:absolute;right:0;top:5px;width:3px;height:62px;background:linear-gradient(#d8b77e,#b9d8e8);border-radius:3px}
+.section-head p{max-width:680px}
+.card,.project,.channel-card{border-radius:17px;border-color:#2b3948;background:linear-gradient(145deg,#141c27 0%,#0b1119 78%);box-shadow:inset 0 1px #fff08,0 14px 40px #0003}
+.card{min-height:370px;padding:29px 27px}
+.card:before,.project:before,.channel-card:before{width:3px;background:linear-gradient(180deg,transparent,#d8b77e,#b9d8e8,transparent)}
+.card:hover,.project:hover,.channel-card:hover{border-color:#b9d8e87a;box-shadow:0 24px 60px #0009,0 0 35px #9bcce511;transform:translateY(-7px)}
+.card h3,.project h3,.channel-card h3{color:#f3f1eb}
+.card p,.project p,.channel-card p{color:#b2bdc9}
+.icon{height:145px}.icon svg{filter:drop-shadow(0 10px 24px #a9d8ef18)}
+.projects{gap:19px}.project{padding:28px;min-height:255px}.project-top{color:#d8b77e}
+.tags span,.toolchips span{border-color:#3a4b5c;background:#0d141e;color:#c5d5df}
+.toolkit,.contact-box{border-color:#344453;border-radius:20px;background:linear-gradient(135deg,#151e29,#0a1018)}
+.support-panel{border-color:#8f7955;background:radial-gradient(ellipse at 12% 10%,#d8b77e18,transparent 42%),linear-gradient(135deg,#18212c,#090e15 72%);border-radius:28px}
+.support-card{border-color:#a88c5d;background:linear-gradient(145deg,#202a35,#0b1119)}
+.support-badge{border-color:#9c8053;color:#e5c994;background:#d8b77e12}
+.channel-list{gap:18px}.channel-card{min-height:250px;padding:30px}
+.channel-icon{width:62px;height:62px;border-radius:17px;background:linear-gradient(145deg,#263545,#0b1119);border-color:#657b8c;color:#d8c08f}
+.channel-handle{color:#c5dce8}
+.social{border-radius:15px;background:linear-gradient(145deg,#151e29,#0b1119);border-color:#2c3b4a;padding:20px}
+.social:hover{border-color:#d8b77e}
+footer{border-top:1px solid #b9d8e812;margin-top:35px;padding-top:35px}
+.bottom-nav{border-color:#526071;background:#090e15f2}
+.bottom-nav a.active{background:#25271f;color:#e4c995}
+@media(max-width:760px){
+ .hero{min-height:770px;padding:100px 0 95px;background-size:42px 42px}
+ .hero-crest{width:116px;height:116px;margin-bottom:26px}
+ .crest-core{width:66px;height:66px;border-radius:21px}
+ .crest-core:after{font-size:41px}
+ h1{font-size:clamp(52px,14vw,78px)}
+ .section{padding:78px 0}
+ .section-head{padding-right:16px}
+ .card{min-height:320px;padding:24px 21px}
+ .project{padding:24px;min-height:230px}
+ .support-panel{padding:23px;border-radius:21px}
+ .channel-card{padding:25px 22px}
+ .socials{gap:10px}
+ .social{padding:15px}
+}
+</style>
+</head>
 <body><div class="noise"></div>
 <header><div class="wrap head"><a class="logo" href="#home"><span class="logo-icon" aria-label="POMP NET"><svg class="header-emblem" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 55 17v30L32 60 9 47V17Z" fill="none" stroke="#e8c879" stroke-width="1.8"/><path d="M19 44V20l13 13 13-13v24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="20" r="3" fill="#8bcfff"/><circle cx="45" cy="20" r="3" fill="#8bcfff"/><circle cx="32" cy="33" r="3" fill="#e8c879"/></svg></span><span>POMP NET<small>NETWORK · AUTOMATION · WEB</small></span></a><nav class="links"><a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#capabilities">تخصص‌ها</a><a href="#projects">پروژه‌ها</a><a href="#support">حمایت</a><a href="#contact">ارتباط</a></nav><a class="head-cta" href="https://github.com/PompNetMohammadOfficial" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
 <main>
