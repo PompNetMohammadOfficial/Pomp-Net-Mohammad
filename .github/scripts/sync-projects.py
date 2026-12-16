@@ -57,7 +57,7 @@ if directory.exists():
     for repo in repos:
         slug=repo_slugs[repo["id"]]
         cards.append(f'<div class="project-entry"><a href="/projects/{slug}/">{repo["name"]} · صفحه اختصاصی ↗</a><a href="{repo["html_url"]}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></div>')
-    block='<!-- POMP_PROJECT_LINKS_START -->\\n<section id="all-repositories" class="projects"><div class="wrap"><div class="section-head"><div><div class="section-index">83 REPOSITORIES · SEPARATE URLS</div><h2>۸۳ پروژه؛ هرکدام با دو لینک مستقل</h2></div><p class="section-note">صفحه معرفی اختصاصی هر پروژه و مخزن اصلی GitHub آن، جداگانه قابل باز شدن هستند.</p></div><div class="grid">'+''.join(cards)+'</div></div></section>\\n<!-- POMP_PROJECT_LINKS_END -->'
+    block='<!-- POMP_PROJECT_LINKS_START -->\n<section id="all-repositories" class="projects"><div class="wrap"><div class="section-head"><div><div class="section-index">83 REPOSITORIES · SEPARATE URLS</div><h2>۸۳ پروژه؛ هرکدام با دو لینک مستقل</h2></div><p class="section-note">صفحه معرفی اختصاصی هر پروژه و مخزن اصلی GitHub آن، جداگانه قابل باز شدن هستند.</p></div><div class="grid">'+''.join(cards)+'</div></div></section>\n<!-- POMP_PROJECT_LINKS_END -->'
     source=re.sub(r'<!-- POMP_PROJECT_LINKS_START -->.*?<!-- POMP_PROJECT_LINKS_END -->',block,source,flags=re.S)
     directory.write_text(source,encoding="utf-8")
 # Rebuild sitemap with canonical URLs for all current repositories.
