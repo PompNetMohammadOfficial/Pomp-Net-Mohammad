@@ -31,6 +31,18 @@ def slugify(name):
     slug = re.sub(r"[^a-z0-9]+", "", name.lower())
     return slug or "project"
 
+
+def public_name(repo):
+    if repo.get("name") == "sog_v2ryng":
+        return "POMP NET MOHAMMAD"
+    return repo["name"]
+
+def public_description(repo):
+    if repo.get("name") == "sog_v2ryng":
+        return "سامانه مدیریت پنل X-UI، پراکسی معکوس Nginx و صفحه اختصاصی اشتراک با هویت بصری POMP NET MOHAMMAD."
+    return (repo.get("description") or
+        f'معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD؛ همراه با دسترسی مستقیم به مخزن اصلی و اطلاعات فنی.')
+
 def date_only(value):
     if not value:
         return datetime.now(timezone.utc).date().isoformat()
@@ -39,7 +51,7 @@ def date_only(value):
 used = set()
 repo_slugs = {}
 for repo in repos:
-    slug = slugify(repo["name"])
+    slug = "pomp-net-mohammad" if repo.get("name") == "sog_v2ryng" else slugify(repo["name"])
     if slug in used:
         slug += "-" + str(repo["id"])[-6:]
     used.add(slug)
@@ -47,9 +59,8 @@ for repo in repos:
 
     page_url = f"{BASE}/projects/{slug}/"
     repo_url = repo["html_url"]
-    name = esc(repo["name"])
-    description_raw = (repo.get("description") or
-        'معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD؛ همراه با دسترسی مستقیم به مخزن اصلی و اطلاعات فنی.')
+    name = esc(public_name(repo))
+    description_raw = public_description(repo)
     title = f'POMP NET MOHAMMAD | {description_raw[:90]}'
     description_raw = description_raw.strip()[:300]
     description = esc(description_raw)
@@ -68,7 +79,7 @@ for repo in repos:
     structured = {
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
-        "name": "POMP NET MOHAMMAD",
+        "name": public_name(repo),
         "description": description_raw,
         "codeRepository": repo_url,
         "programmingLanguage": repo.get("language"),
@@ -143,10 +154,10 @@ if directory.exists():
     cards = []
     for repo in repos:
         slug = repo_slugs[repo["id"]]
-        name = esc(repo["name"])
+        name = esc(public_name(repo))
         cards.append(
             f'<article class="project-entry"><h3><a href="/projects/{slug}/">{name}</a></h3>'
-            f'<p>{esc(repo.get("description") or "صفحه معرفی مستقل این پروژه در مجموعه POMP NET MOHAMMAD.")}</p>'
+            f'<p>{esc(public_description(repo))}</p>'
             f'<a href="/projects/{slug}/">صفحه اختصاصی پروژه ↗</a> · '
             f'<a href="{esc(repo["html_url"])}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></article>'
         )
