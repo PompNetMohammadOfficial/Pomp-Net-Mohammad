@@ -1,75 +1,191 @@
 #!/usr/bin/env python3
-"""Sync one SEO landing page per public repository in PompNetMohammadOfficial."""
-import json, os, re, urllib.request, xml.etree.ElementTree as ET
+"""Build a useful, independently indexable landing page for every public POMP NET repository."""
+import html, json, os, re, urllib.request, xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
+
 OWNER = "PompNetMohammadOfficial"
 BASE = "https://pompnet.paroond.ir"
 ROOT = Path(".")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-headers = {"Accept":"application/vnd.github+json","User-Agent":"POMP-NET-project-sync"}
-if TOKEN: headers["Authorization"] = "Bearer " + TOKEN
-repos=[]
+headers = {"Accept": "application/vnd.github+json", "User-Agent": "POMP-NET-project-sync"}
+if TOKEN:
+    headers["Authorization"] = "Bearer " + TOKEN
+
+repos = []
 for page in range(1, 6):
-    req=urllib.request.Request(f"https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}&sort=updated",headers=headers)
-    with urllib.request.urlopen(req,timeout=30) as response: batch=json.load(response)
-    repos.extend([r for r in batch if not r.get("private")])
-    if len(batch)<100: break
+    req = urllib.request.Request(
+        f"https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}&sort=updated",
+        headers=headers,
+    )
+    with urllib.request.urlopen(req, timeout=30) as response:
+        batch = json.load(response)
+    repos.extend(r for r in batch if not r.get("private"))
+    if len(batch) < 100:
+        break
+
+def esc(value):
+    return html.escape(str(value or ""), quote=True)
+
 def slugify(name):
-    slug=re.sub(r"[^a-z0-9]+","",name.lower())
+    slug = re.sub(r"[^a-z0-9]+", "", name.lower())
     return slug or "project"
-used={}
-repo_slugs={}
+
+def date_only(value):
+    if not value:
+        return datetime.now(timezone.utc).date().isoformat()
+    return value[:10]
+
+used = set()
+repo_slugs = {}
 for repo in repos:
-    slug=slugify(repo["name"])
-    if slug in used: slug += "-" + str(repo["id"])[-6:]
-    used[slug]=repo["name"]
-    repo_slugs[repo["id"]]=slug
-    url=f"{BASE}/projects/{slug}/"
-    title=f'{repo["name"]} | پروژه‌های POMP NET MOHAMMAD'
-    description=(repo.get("description") or f'معرفی مخزن {repo["name"]} در مجموعه POMP NET MOHAMMAD.')[:250]
-    description=description.replace("&","&amp;").replace('"',"&quot;").replace("<","&lt;").replace(">","&gt;")
-    name=repo["name"].replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-    html=f'''<!doctype html>
-<html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{description}">
+    slug = slugify(repo["name"])
+    if slug in used:
+        slug += "-" + str(repo["id"])[-6:]
+    used.add(slug)
+    repo_slugs[repo["id"]] = slug
+
+    page_url = f"{BASE}/projects/{slug}/"
+    repo_url = repo["html_url"]
+    name = esc(repo["name"])
+    title = f'{repo["name"]} | مخزن اصلی و صفحه پروژه در POMP NET MOHAMMAD'
+    description_raw = (repo.get("description") or
+        f'صفحه معرفی پروژه {repo["name"]} در مجموعه POMP NET MOHAMMAD؛ شامل مشخصات مخزن و دسترسی مستقیم به کد منبع اصلی در GitHub.')
+    description_raw = description_raw.strip()[:300]
+    description = esc(description_raw)
+    language = esc(repo.get("language") or "در اطلاعات مخزن مشخص نشده")
+    topics = repo.get("topics") or []
+    topics_html = "".join(f'<span class="tag">{esc(t)}</span>' for t in topics[:12])
+    topics_json = json.dumps(topics, ensure_ascii=False)
+    created = date_only(repo.get("created_at"))
+    updated = date_only(repo.get("updated_at"))
+    stars = int(repo.get("stargazers_count") or 0)
+    forks = int(repo.get("forks_count") or 0)
+    open_issues = int(repo.get("open_issues_count") or 0)
+    default_branch = esc(repo.get("default_branch") or "main")
+    license_name = esc((repo.get("license") or {}).get("spdx_id") or "در مخزن مشخص نشده")
+    visibility = "عمومی"
+    structured = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": repo["name"],
+        "description": description_raw,
+        "codeRepository": repo_url,
+        "programmingLanguage": repo.get("language"),
+        "dateCreated": created,
+        "dateModified": updated,
+        "url": page_url,
+        "isPartOf": {"@type": "WebSite", "name": "POMP NET MOHAMMAD", "url": BASE + "/"},
+    }
+    schema = json.dumps(structured, ensure_ascii=False).replace("</", "<\\/")
+    page = f'''<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{description}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="POMP NET MOHAMMAD">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:url" content="{url}">
-<meta name="theme-color" content="#080b09">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":{json.dumps(title,ensure_ascii=False)},"description":{json.dumps(description,ensure_ascii=False)},"url":{json.dumps(url)},"isPartOf":{{"@type":"WebSite","name":"POMP NET MOHAMMAD","url":"{BASE}/"}}}}</script>
-<style>*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#263c22,transparent 38%),#080b09;color:#f2f5ef;font-family:Tahoma,sans-serif;line-height:2}}main{{width:min(900px,calc(100% - 32px));margin:8vh auto;padding:clamp(22px,5vw,52px);border:1px solid #ffffff20;border-radius:26px;background:linear-gradient(145deg,#141d17ee,#0c110fee);box-shadow:0 25px 90px #0008}}.brand{{color:#c9f28a;font-size:12px;letter-spacing:2px;font-weight:bold}}h1{{font-size:clamp(27px,6vw,48px);line-height:1.4;margin:18px 0}}p{{color:#b8c5b5;font-size:15px}}.actions{{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}}a.btn{{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:12px;background:#c9f28a;color:#14200e;font-weight:bold}}a.secondary{{background:#202b21;color:#eaf4e5;border:1px solid #ffffff20}}small{{color:#849184}}footer{{border-top:1px solid #ffffff18;padding-top:20px;margin-top:30px}}</style>
-</head><body><main><div class="brand">POMP NET MOHAMMAD · OFFICIAL PROJECT</div>
-<h1>{name}</h1><p>{description}</p>
-<p>این صفحه، نشانی مستقل پروژه در وب‌سایت رسمی POMP NET MOHAMMAD است. برای مشاهده کد منبع، فایل‌ها، نسخه‌ها، مستندات و آخرین تغییرات، مستقیماً وارد مخزن اصلی شوید.</p>
-<div class="actions"><a class="btn" href="{repo["html_url"]}" rel="noopener">ورود به مخزن اصلی همین پروژه در GitHub ↗</a><a class="btn secondary" href="{BASE}/projects/">بازگشت به نمایشگاه پروژه‌ها</a></div>
-<p><small>مخزن اصلی: {repo["full_name"]} · شاخه پیش‌فرض: {repo.get("default_branch","main")}</small></p>
-<footer><small>© POMP NET MOHAMMAD · این صفحه به مخزن اصلی متصل است و جایگزین سرویس یا مستندات خود پروژه نیست.</small></footer></main></body></html>'''
-    path=ROOT/"projects"/slug/"index.html"
-    path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(html,encoding="utf-8")
-# Refresh the main project directory with two independent links per repository.
-directory=ROOT/"projects"/"index.html"
+<link rel="canonical" href="{page_url}">
+<link rel="alternate" hreflang="fa" href="{page_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POMP NET MOHAMMAD">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{page_url}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{schema}</script>
+<style>
+*{{box-sizing:border-box}}:root{{color-scheme:dark}}body{{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#263c22,transparent 38%),#080b09;color:#f2f5ef;font-family:Tahoma,Arial,sans-serif;line-height:2}}
+main{{width:min(920px,calc(100% - 30px));margin:6vh auto;padding:clamp(22px,5vw,52px);border:1px solid #ffffff20;border-radius:26px;background:linear-gradient(145deg,#141d17ee,#0c110fee);box-shadow:0 25px 90px #0008}}
+.brand{{color:#c9f28a;font-size:12px;letter-spacing:1.5px;font-weight:bold}}.crumb{{font-size:12px;color:#aab8a6;margin:18px 0}}.crumb a{{color:#c9f28a}}
+h1{{font-size:clamp(27px,6vw,46px);line-height:1.5;margin:12px 0}}h2{{font-size:20px;margin:28px 0 8px}}p{{color:#c1cbbd}}
+.description{{font-size:17px;color:#e3eadf}}.meta{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:24px 0}}
+.item{{padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#ffffff08}}.item b{{display:block;color:#c9f28a;font-size:12px}}.item span{{font-size:14px;overflow-wrap:anywhere}}
+.tags{{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}}.tag{{border:1px solid #ffffff24;background:#ffffff0b;border-radius:30px;padding:3px 11px;font-size:12px;color:#d9e7d2}}
+.actions{{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}}.btn{{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;background:#c9f28a;color:#14200e;font-weight:bold;text-decoration:none}}.secondary{{background:#202b21;color:#eaf4e5;border:1px solid #ffffff20}}
+a{{color:inherit}}footer{{border-top:1px solid #ffffff18;padding-top:20px;margin-top:30px;color:#91a08e;font-size:12px}}
+</style>
+</head>
+<body><main>
+<div class="brand">POMP NET MOHAMMAD · OFFICIAL PROJECT DIRECTORY</div>
+<div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← {name}</div>
+<h1>{name}</h1>
+<p class="description">{description}</p>
+<h2>درباره این مخزن</h2>
+<p>این صفحه، معرفی مستقل مخزن «{name}» در فهرست پروژه‌های عمومی حساب رسمی POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست.</p>
+{('<div class="tags" aria-label="موضوعات مخزن">'+topics_html+'</div>') if topics_html else ''}
+<div class="meta">
+<div class="item"><b>زبان اصلی ثبت‌شده</b><span>{language}</span></div>
+<div class="item"><b>شاخه پیش‌فرض</b><span>{default_branch}</span></div>
+<div class="item"><b>ستاره‌های GitHub</b><span>{stars}</span></div>
+<div class="item"><b>Forkها</b><span>{forks}</span></div>
+<div class="item"><b>مسائل باز</b><span>{open_issues}</span></div>
+<div class="item"><b>مجوز</b><span>{license_name}</span></div>
+<div class="item"><b>تاریخ ایجاد مخزن</b><span>{created}</span></div>
+<div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>{updated}</span></div>
+</div>
+<div class="actions">
+<a class="btn" href="{repo_url}" target="_blank" rel="noopener noreferrer">ورود به مخزن اصلی همین پروژه در GitHub ↗</a>
+<a class="btn secondary" href="/projects/">بازگشت به نمایشگاه پروژه‌ها</a>
+</div>
+<p><small>نشانی اصلی مخزن: <a href="{repo_url}" target="_blank" rel="noopener noreferrer">{esc(repo["full_name"])}</a></small></p>
+<footer>© POMP NET MOHAMMAD · اطلاعات فنی و آمار بالا از داده‌های عمومی مخزن GitHub در زمان همگام‌سازی استخراج شده‌اند. آخرین همگام‌سازی: {datetime.now(timezone.utc).date().isoformat()}.</footer>
+</main></body></html>'''
+    path = ROOT / "projects" / slug / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(page, encoding="utf-8")
+
+# Rebuild the project directory with independently crawlable links to each page and its true source repository.
+directory = ROOT / "projects" / "index.html"
 if directory.exists():
-    source=directory.read_text(encoding="utf-8")
-    cards=[]
+    source = directory.read_text(encoding="utf-8")
+    cards = []
     for repo in repos:
-        slug=repo_slugs[repo["id"]]
-        cards.append(f'<div class="project-entry"><a href="/projects/{slug}/">{repo["name"]} · صفحه اختصاصی ↗</a><a href="{repo["html_url"]}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></div>')
-    block='<!-- POMP_PROJECT_LINKS_START -->\n<section id="all-repositories" class="projects"><div class="wrap"><div class="section-head"><div><div class="section-index">83 REPOSITORIES · SEPARATE URLS</div><h2>۸۳ پروژه؛ هرکدام با دو لینک مستقل</h2></div><p class="section-note">صفحه معرفی اختصاصی هر پروژه و مخزن اصلی GitHub آن، جداگانه قابل باز شدن هستند.</p></div><div class="grid">'+''.join(cards)+'</div></div></section>\n<!-- POMP_PROJECT_LINKS_END -->'
-    source=re.sub(r'<!-- POMP_PROJECT_LINKS_START -->.*?<!-- POMP_PROJECT_LINKS_END -->',block,source,flags=re.S)
-    directory.write_text(source,encoding="utf-8")
-# Rebuild sitemap with canonical URLs for all current repositories.
-urls=[f"{BASE}/",f"{BASE}/about/",f"{BASE}/projects/",f"{BASE}/github/",f"{BASE}/links/"]
-urls += [f"{BASE}/links/telegram-channel/",f"{BASE}/links/telegram-group/",f"{BASE}/links/telegram-proxy/",f"{BASE}/links/telegram-support/",f"{BASE}/links/github/",f"{BASE}/links/instagram/",f"{BASE}/links/youtube/",f"{BASE}/links/whatsapp/"]
-urls += [f"{BASE}/projects/{slug}/" for slug in used]
-urlset=ET.Element("urlset",{"xmlns":"http://www.sitemaps.org/schemas/sitemap/0.9"})
-for url in urls:
-    node=ET.SubElement(urlset,"url")
-    ET.SubElement(node,"loc").text=url
-    ET.SubElement(node,"changefreq").text="weekly"
-    ET.SubElement(node,"priority").text="1.0" if url in urls[:4] else "0.8"
-ET.indent(urlset,space="  ")
-ET.ElementTree(urlset).write(ROOT/"sitemap.xml",encoding="utf-8",xml_declaration=True)
-print(f"Synced {len(repos)} public repositories into {len(used)} individual project pages.")
+        slug = repo_slugs[repo["id"]]
+        name = esc(repo["name"])
+        cards.append(
+            f'<article class="project-entry"><h3><a href="/projects/{slug}/">{name}</a></h3>'
+            f'<p>{esc(repo.get("description") or "صفحه معرفی مستقل این پروژه در مجموعه POMP NET MOHAMMAD.")}</p>'
+            f'<a href="/projects/{slug}/">صفحه اختصاصی پروژه ↗</a> · '
+            f'<a href="{esc(repo["html_url"])}" target="_blank" rel="noopener noreferrer">مخزن اصلی GitHub ↗</a></article>'
+        )
+    block = ('<!-- POMP_PROJECT_LINKS_START -->'
+        '<section id="all-repositories" class="projects"><div class="wrap">'
+        '<div class="section-head"><div><div class="section-index">83 REPOSITORIES · SEPARATE URLS</div>'
+        '<h2>پروژه‌های عمومی POMP NET MOHAMMAD</h2></div>'
+        '<p class="section-note">برای هر مخزن، یک صفحه معرفی مستقل و یک پیوند مستقیم به منبع اصلی قرار دارد.</p></div>'
+        '<div class="grid">' + "".join(cards) + '</div></div></section>'
+        '<!-- POMP_PROJECT_LINKS_END -->')
+    if "POMP_PROJECT_LINKS_START" in source:
+        source = re.sub(r"<!-- POMP_PROJECT_LINKS_START -->.*?<!-- POMP_PROJECT_LINKS_END -->",
+                        block, source, flags=re.S)
+    else:
+        source = source.replace("</main>", block + "</main>") if "</main>" in source else source + block
+    directory.write_text(source, encoding="utf-8")
+
+# Sitemap: canonical pages only; project lastmod reflects each repository's updated_at value.
+urls = [
+    (f"{BASE}/", None), (f"{BASE}/about/", None), (f"{BASE}/projects/", None),
+    (f"{BASE}/github/", None), (f"{BASE}/links/", None),
+]
+for path in [
+    "telegram-channel", "telegram-group", "telegram-proxy", "telegram-support",
+    "github", "instagram", "youtube", "whatsapp",
+]:
+    urls.append((f"{BASE}/links/{path}/", None))
+for repo in repos:
+    slug = repo_slugs[repo["id"]]
+    urls.append((f"{BASE}/projects/{slug}/", date_only(repo.get("updated_at"))))
+
+urlset = ET.Element("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+for url, lastmod in urls:
+    node = ET.SubElement(urlset, "url")
+    ET.SubElement(node, "loc").text = url
+    if lastmod:
+        ET.SubElement(node, "lastmod").text = lastmod
+    ET.SubElement(node, "changefreq").text = "weekly"
+    ET.SubElement(node, "priority").text = "1.0" if url in [u[0] for u in urls[:4]] else "0.8"
+ET.indent(urlset, space="  ")
+ET.ElementTree(urlset).write(ROOT / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+print(f"Synced {len(repos)} public repositories into {len(used)} individual, content-rich project pages; sitemap has {len(urls)} canonical URLs.")
