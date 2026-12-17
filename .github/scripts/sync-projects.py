@@ -56,14 +56,14 @@ def readme_excerpt(repo):
         raw = base64.b64decode(payload.get("content", "")).decode("utf-8", "replace")
     except Exception:
         return ""
-    raw = re.sub(r"(?m)^\\s*```.*?$", " ", raw)
-    raw = re.sub(r"!\\[[^]]*\\]\\([^)]*\\)", " ", raw)
-    raw = re.sub(r"\\[([^]]+)\\]\\([^)]*\\)", r"\\1", raw)
+    raw = re.sub(r"(?m)^\s*```.*?$", " ", raw)
+    raw = re.sub(r"!\[[^]]*\]\([^)]*\)", " ", raw)
+    raw = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", raw)
     raw = re.sub(r"<[^>]+>", " ", raw)
-    raw = re.sub(r"(?m)^\\s{0,3}#{1,6}\\s*", "", raw)
-    raw = re.sub(r"(?m)^\\s*[-*_]{3,}\\s*$", " ", raw)
+    raw = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", raw)
+    raw = re.sub(r"(?m)^\s*[-*_]{3,}\s*$", " ", raw)
     raw = re.sub(r"[`*_>#|]", " ", raw)
-    paragraphs = [re.sub(r"\\s+", " ", p).strip() for p in re.split(r"\\n\\s*\\n", raw)]
+    paragraphs = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", raw)]
     useful = [p for p in paragraphs if len(p) >= 55 and not p.lower().startswith(("![", "badge", "table of contents"))]
     return " ".join(useful[:3])[:1100]
 
