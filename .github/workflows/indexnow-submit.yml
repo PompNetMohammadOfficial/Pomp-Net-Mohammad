@@ -1,0 +1,92 @@
+name: Submit changed POMP NET pages to IndexNow
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "index.html"
+      - "sitemap.xml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-submit
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Submit changed pages (or all sitemap URLs on manual run)
+        env:
+          INDEXNOW_KEY: 1868aab8ecb5a575532a228c15fca221
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request, urllib.error
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+
+          host = "pompnet.paroond.ir"
+          sitemap_url = "https://pompnet.paroond.ir/sitemap.xml"
+          key = os.environ["INDEXNOW_KEY"]
+
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          all_urls = [x.text.strip() for x in root.findall(".//sm:loc", ns) if x.text]
+
+          if os.environ.get("EVENT_NAME") == "workflow_dispatch":
+              urls = all_urls
+          else:
+              changed = subprocess.check_output(
+                  ["git", "diff", "--name-only", "HEAD^", "HEAD"], text=True
+              ).splitlines()
+              if "sitemap.xml" in changed:
+                  urls = all_urls
+              else:
+                  urls = []
+                  for path in changed:
+                      if not path.endswith(".html"):
+                          continue
+                      if path == "index.html":
+                          url = "https://pompnet.paroond.ir/"
+                      elif path.endswith("/index.html"):
+                          url = "https://pompnet.paroond.ir/" + path[:-len("index.html")]
+                      else:
+                          url = "https://pompnet.paroond.ir/" + path
+                      urls.append(url)
+
+          urls = sorted(set(u for u in urls if urlparse(u).hostname == host))
+          if not urls:
+              print("No changed POMP NET pages to submit.")
+              raise SystemExit(0)
+
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"https://{host}/1868aab8ecb5a575532a228c15fca221.txt",
+              "urlList": urls
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=payload,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  print(f"IndexNow HTTP {response.status}; submitted {len(urls)} URLs.")
+                  print("HTTP acceptance means notification received, not indexing.")
+          except urllib.error.HTTPError as error:
+              print(f"IndexNow HTTP {error.code}: {error.read().decode(errors='replace')}")
+              raise
+          PY
