@@ -273,7 +273,7 @@ if directory.exists():
         )
     block = ('<!-- POMP_PROJECT_LINKS_START -->'
         '<section id="all-repositories" class="projects"><div class="wrap">'
-        '<div class="section-head"><div><div class="section-index">83 REPOSITORIES · SEPARATE URLS</div>'
+        '<div class="section-head"><div><div class="section-index">' + str(len(repos)) + ' PUBLIC REPOSITORIES · SEPARATE URLS</div>'
         '<h2>پروژه‌های عمومی POMP NET MOHAMMAD</h2></div>'
         '<p class="section-note">برای هر مخزن، یک صفحه معرفی مستقل و یک پیوند مستقیم به منبع اصلی قرار دارد.</p></div>'
         '<div class="grid">' + "".join(cards) + '</div></div></section>'
