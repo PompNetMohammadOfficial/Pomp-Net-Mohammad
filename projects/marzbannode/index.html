@@ -30,10 +30,11 @@ a{color:inherit}footer{border-top:1px solid #d5b7ff2b;padding-top:20px;margin-to
 <body><main>
 <div class="brand">POMP NET MOHAMMAD · OFFICIAL PROJECT DIRECTORY</div>
 <div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← پروژه‌های رسمی</div>
-<h1>POMP NET MOHAMMAD</h1>
+<h1>marzban-node</h1>
 <p class="description">مخزن عمومی «marzban-node» از مجموعه POMP NET MOHAMMAD؛ شامل کد منبع و فایل‌های ثبت‌شده در GitHub. برای بررسی زبان، شاخه، مجوز و وضعیت نگهداری، اطلاعات واقعی همین مخزن را مشاهده کنید.</p>
 <h2>درباره این مخزن</h2>
 <p>این صفحه به مخزن عمومی «marzban-node» در حساب رسمی POMP NET MOHAMMAD اختصاص دارد. برای این مخزن توضیح رسمی در GitHub ثبت نشده است؛ بنابراین قابلیت یا کاربردی به‌صورت حدسی به آن نسبت داده نمی‌شود. برای بررسی کد، فایل‌ها، شاخه پیش‌فرض، مجوز، تاریخچه تغییرات و وضعیت نگهداری، مستقیماً مخزن اصلی را باز کنید. آمار این صفحه از داده‌های عمومی GitHub خوانده شده و جایگزین مستندات پروژه نیست.</p>
+<h2>خلاصه مستندات خود مخزن</h2><p>مثل PasarGuard-Node ، این ریپو سورس Marzban-node را کپی نمی‌کند؛ Dockerfile در لحظه‌ی build از Gozargah/Marzban-node کلون می‌کند و سپس دو پچ کوچک (دقیقاً به سبک پچ‌های PasarGuard) رویش می‌زند تا با Railway سازگار شود: 1. پورت گوش‌دادن را از $PORT (متغیری که Railway خودش تزریق می‌کند) می‌خواند. 2. یک حالت REST بدون TLS اضافه می‌کند ( SERVICE TLS=false ، پیش‌فرض) چون Railway خودش روی لبه‌ی شبکه TLS را ترمینیت می‌کند و نود از طریق شبکه‌ی خصوصی در دسترس پنل است؛ گواهی کلاینت هم در این حالت لازم نیست. نصب 1. این ریپو را Fork کنید. 2. در Railway یک سرویس جدید از روی این ریپو بسازید. 3. بعد از Deploy، آدرس (host) و پورت این سرویس روی Railway را در پنل Marzban، قسمت Node Settings ، به‌عنوان یک نود جدید اضافه کنید. 4. اگر ترجیح می‌دهید نود خودش TLS را مدیریت کند (حالت اصلی و امن‌تر upstream)، متغیرهای زیر را ست کنید: - SERVICE TLS=true - SSL CLIENT CERT FILE = مسیر گواهی کلاینتی که از پنل گرفته‌اید به‌روزرسانی</p>
 
 <div class="meta"><div class="item"><b>زبان اصلی ثبت‌شده</b><span>در اطلاعات مخزن مشخص نشده</span></div><div class="item"><b>شاخه پیش‌فرض</b><span>main</span></div><div class="item"><b>ستاره‌های GitHub</b><span>0</span></div><div class="item"><b>Forkها</b><span>0</span></div><div class="item"><b>مسائل باز</b><span>0</span></div><div class="item"><b>مجوز</b><span>در مخزن مشخص نشده</span></div><div class="item"><b>تاریخ ایجاد مخزن</b><span>2026-09-30</span></div><div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>2026-09-30</span></div></div>
 <div class="actions">
