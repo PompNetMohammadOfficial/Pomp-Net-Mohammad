@@ -43,6 +43,15 @@ def public_description(repo):
     return (repo.get("description") or
         f'مخزن عمومی «{repo["name"]}» از مجموعه POMP NET MOHAMMAD؛ شامل کد منبع و فایل‌های ثبت‌شده در GitHub. برای بررسی زبان، شاخه، مجوز و وضعیت نگهداری، اطلاعات واقعی همین مخزن را مشاهده کنید.')
 
+def seo_description(repo):
+    """Keep generated project meta descriptions concise and factual."""
+    value = re.sub(r"\s+", " ", public_description(repo)).strip()
+    if len(value) < 70:
+        value += " کد منبع، ساختار فایل‌ها و اطلاعات نگهداری این پروژه در مخزن GitHub قابل بررسی است."
+    if len(value) > 155:
+        value = value[:152].rsplit(" ", 1)[0].rstrip("،؛: ") + "…"
+    return value
+
 def readme_excerpt(repo):
     """Return a short, factual excerpt from the repository's own README."""
     full_name = repo.get("full_name") or f"{OWNER}/{repo['name']}"
@@ -89,7 +98,7 @@ for repo in repos:
     readme_summary = "" if is_profile else readme_excerpt(repo)
     title = (f'{public_name(repo)[:34]} | POMP NET MOHAMMAD' if not is_profile else 'POMP NET MOHAMMAD | پروفایل رسمی')
     page_heading = "POMP NET MOHAMMAD" if is_profile else public_name(repo)
-    description_raw = description_raw.strip()[:300]
+    description_raw = seo_description(repo)
     description = esc(description_raw)
     language = esc(repo.get("language") or "در اطلاعات مخزن مشخص نشده")
     topics = repo.get("topics") or []
