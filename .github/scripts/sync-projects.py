@@ -41,7 +41,7 @@ def public_description(repo):
     if repo.get("name") == "PompNetMohammadOfficial":
         return "POMP NET MOHAMMAD یک هویت مستقل در دنیای فناوری و مهندسی دیجیتال است؛ مجموعه‌ای از پروژه‌ها، ابزارها و راهکارهای نرم‌افزاری با تمرکز بر طراحی دقیق، زیرساخت پایدار، تجربه کاربری حرفه‌ای و دسترسی شفاف به کد و مستندات. این صفحه، درگاه رسمی معرفی پروژه و مسیرهای ارتباطی مجموعه."
     return (repo.get("description") or
-        f'معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD؛ همراه با دسترسی مستقیم به مخزن اصلی و اطلاعات فنی.')
+        f'مخزن عمومی «{repo["name"]}» از مجموعه POMP NET MOHAMMAD؛ شامل کد منبع و فایل‌های ثبت‌شده در GitHub. برای بررسی زبان، شاخه، مجوز و وضعیت نگهداری، اطلاعات واقعی همین مخزن را مشاهده کنید.')
 
 def date_only(value):
     if not value:
@@ -62,7 +62,7 @@ for repo in repos:
     repo_url = "https://github.com/PompNetMohammadOfficial" if is_profile else repo["html_url"]
     name = esc(public_name(repo))
     description_raw = public_description(repo)
-    title = f'POMP NET MOHAMMAD | {description_raw[:90]}'
+    title = (f'{public_name(repo)[:34]} | POMP NET MOHAMMAD' if not is_profile else 'POMP NET MOHAMMAD | پروفایل رسمی')
     description_raw = description_raw.strip()[:300]
     description = esc(description_raw)
     language = esc(repo.get("language") or "در اطلاعات مخزن مشخص نشده")
@@ -101,7 +101,7 @@ for repo in repos:
             '<div class="item"><b>آخرین به‌روزرسانی ثبت‌شده</b><span>' + updated + '</span></div>'
             '</div>'
         )
-        about_text = "این صفحه، معرفی یکی از پروژه‌های مستقل مجموعه POMP NET MOHAMMAD است. برای بررسی سورس‌کد، فایل‌ها، مستندات، نسخه‌ها، تاریخچه تغییرات و گزارش مسائل، از پیوند مستقیم مخزن اصلی GitHub استفاده کنید. این صفحه جایگزین مخزن یا ادعای میزبانی کد نیست."
+        about_text = (f'این صفحه به مخزن عمومی «{public_name(repo)}» در حساب رسمی POMP NET MOHAMMAD اختصاص دارد. ' + (f'توضیح ثبت‌شده در GitHub: {repo.get("description")}. ' if repo.get("description") else 'برای این مخزن توضیح رسمی در GitHub ثبت نشده است؛ بنابراین قابلیت یا کاربردی به‌صورت حدسی به آن نسبت داده نمی‌شود. ') + 'برای بررسی کد، فایل‌ها، شاخه پیش‌فرض، مجوز، تاریخچه تغییرات و وضعیت نگهداری، مستقیماً مخزن اصلی را باز کنید. آمار این صفحه از داده‌های عمومی GitHub خوانده شده و جایگزین مستندات پروژه نیست.')
         access_label = "ورود به مخزن اصلی همین پروژه در GitHub ↗"
         address_label = "نشانی اصلی مخزن:"
         address_link_label = "مشاهده مخزن اصلی در GitHub ↗"
