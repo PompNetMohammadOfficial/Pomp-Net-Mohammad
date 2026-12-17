@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a useful, independently indexable landing page for every public POMP NET repository."""
-import html, json, os, re, urllib.request, xml.etree.ElementTree as ET
+import base64, html, json, os, re, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -43,6 +43,30 @@ def public_description(repo):
     return (repo.get("description") or
         f'مخزن عمومی «{repo["name"]}» از مجموعه POMP NET MOHAMMAD؛ شامل کد منبع و فایل‌های ثبت‌شده در GitHub. برای بررسی زبان، شاخه، مجوز و وضعیت نگهداری، اطلاعات واقعی همین مخزن را مشاهده کنید.')
 
+def readme_excerpt(repo):
+    """Return a short, factual excerpt from the repository's own README."""
+    full_name = repo.get("full_name") or f"{OWNER}/{repo['name']}"
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{full_name}/readme",
+        headers={**headers, "Accept": "application/vnd.github+json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            payload = json.load(response)
+        raw = base64.b64decode(payload.get("content", "")).decode("utf-8", "replace")
+    except Exception:
+        return ""
+    raw = re.sub(r"(?m)^\\s*```.*?$", " ", raw)
+    raw = re.sub(r"!\\[[^]]*\\]\\([^)]*\\)", " ", raw)
+    raw = re.sub(r"\\[([^]]+)\\]\\([^)]*\\)", r"\\1", raw)
+    raw = re.sub(r"<[^>]+>", " ", raw)
+    raw = re.sub(r"(?m)^\\s{0,3}#{1,6}\\s*", "", raw)
+    raw = re.sub(r"(?m)^\\s*[-*_]{3,}\\s*$", " ", raw)
+    raw = re.sub(r"[`*_>#|]", " ", raw)
+    paragraphs = [re.sub(r"\\s+", " ", p).strip() for p in re.split(r"\\n\\s*\\n", raw)]
+    useful = [p for p in paragraphs if len(p) >= 55 and not p.lower().startswith(("![", "badge", "table of contents"))]
+    return " ".join(useful[:3])[:1100]
+
 def date_only(value):
     if not value:
         return datetime.now(timezone.utc).date().isoformat()
@@ -62,7 +86,9 @@ for repo in repos:
     repo_url = "https://github.com/PompNetMohammadOfficial" if is_profile else repo["html_url"]
     name = esc(public_name(repo))
     description_raw = public_description(repo)
+    readme_summary = "" if is_profile else readme_excerpt(repo)
     title = (f'{public_name(repo)[:34]} | POMP NET MOHAMMAD' if not is_profile else 'POMP NET MOHAMMAD | پروفایل رسمی')
+    page_heading = "POMP NET MOHAMMAD" if is_profile else public_name(repo)
     description_raw = description_raw.strip()[:300]
     description = esc(description_raw)
     language = esc(repo.get("language") or "در اطلاعات مخزن مشخص نشده")
@@ -129,6 +155,7 @@ for repo in repos:
             "isPartOf": {"@type": "WebSite", "name": "POMP NET MOHAMMAD", "url": BASE + "/"},
         }
     schema = json.dumps(structured, ensure_ascii=False).replace("</", "<\\/")
+    readme_section = (f'<h2>خلاصه مستندات خود مخزن</h2><p>{esc(readme_summary)}</p>' if readme_summary else ('' if is_profile else '<h2>مستندات پروژه</h2><p>برای این مخزن فایل README قابل‌خواندن در GitHub پیدا نشد. برای جلوگیری از اطلاعات ساختگی، جزئیات فنی فقط از فایل‌ها و تاریخچهٔ خود مخزن قابل بررسی است.</p>'))
     page = f'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -161,10 +188,11 @@ a{{color:inherit}}footer{{border-top:1px solid #d5b7ff2b;padding-top:20px;margin
 <body><main>
 <div class="brand">POMP NET MOHAMMAD · OFFICIAL PROJECT DIRECTORY</div>
 <div class="crumb"><a href="/">خانه</a> ← <a href="/projects/">همه پروژه‌ها</a> ← پروژه‌های رسمی</div>
-<h1>POMP NET MOHAMMAD</h1>
+<h1>{esc(page_heading)}</h1>
 <p class="description">{description}</p>
 <h2>{'درباره پروفایل رسمی مجموعه' if is_profile else 'درباره این مخزن'}</h2>
 <p>{about_text}</p>
+{readme_section}
 {('<div class="tags" aria-label="موضوعات مخزن">'+topics_html+'</div>') if topics_html else ''}
 {metrics_html}
 <div class="actions">
