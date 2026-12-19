@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pompnet.paroond.ir/sitemap.xml
+Sitemap: https://pompnet.paroond.ir/official-profile-sitemap.xml
