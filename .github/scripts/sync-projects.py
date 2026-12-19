@@ -96,7 +96,7 @@ for repo in repos:
     name = esc(public_name(repo))
     description_raw = public_description(repo)
     readme_summary = "" if is_profile else readme_excerpt(repo)
-    title = (f'{public_name(repo)[:34]} | POMP NET MOHAMMAD' if not is_profile else 'POMP NET MOHAMMAD | پروفایل رسمی')
+    title = (f'{public_name(repo)[:48]} · {slug[-6:]} | POMP NET MOHAMMAD' if not is_profile else 'POMP NET MOHAMMAD | پروفایل رسمی')
     page_heading = "POMP NET MOHAMMAD" if is_profile else public_name(repo)
     description_raw = seo_description(repo)
     description = esc(description_raw)
@@ -289,6 +289,7 @@ if directory.exists():
 urls = [
     (f"{BASE}/", None), (f"{BASE}/about/", None), (f"{BASE}/projects/", None),
     (f"{BASE}/github/", None), (f"{BASE}/links/", None),
+    (f"{BASE}/official-profile/", None),
 ]
 for path in [
     "telegram-channel", "telegram-group", "telegram-proxy", "telegram-support",
